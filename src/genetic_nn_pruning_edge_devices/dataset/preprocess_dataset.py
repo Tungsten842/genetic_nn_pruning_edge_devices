@@ -1,0 +1,29 @@
+import supervisely as sly
+import yaml
+from ultralytics.data.split import autosplit
+
+
+def main():
+    sly.Project("datasets/bdd100k:-images-10k", sly.OpenMode.READ).to_yolo(
+        "datasets/bdd100k_yolo", task_type="segment"
+    )
+
+    autosplit("datasets/bdd100k_yolo/images/train", weights=(0.835, 0.015, 0.15))
+
+    y = "datasets/bdd100k_yolo/data_config.yaml"
+
+    with open(y) as f:
+        cfg = yaml.safe_load(f)
+
+    cfg.update(
+        train="images/autosplit_train.txt",
+        val="images/autosplit_val.txt",
+        test="images/autosplit_test.txt",
+    )
+
+    with open(y, "w") as f:
+        yaml.safe_dump(cfg, f, sort_keys=False)
+
+
+if __name__ == "__main__":
+    main()
