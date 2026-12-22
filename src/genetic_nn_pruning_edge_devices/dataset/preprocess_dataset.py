@@ -8,7 +8,7 @@ def main():
         "datasets/bdd100k_yolo", task_type="segment"
     )
 
-    autosplit("datasets/bdd100k_yolo/images/train", weights=(0.835, 0.015, 0.15))
+    autosplit("datasets/bdd100k_yolo/images/train", weights=(0.820, 0.03, 0.15))
 
     y = "datasets/bdd100k_yolo/data_config.yaml"
 
