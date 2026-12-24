@@ -143,28 +143,28 @@ wheels = [
 
 [[package]]
 name = "amd-torch-device-gfx1032"
-version = "2.15.0+rocm10.2.0"
+version = "2.14.0+rocm10.1.0"
 source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }
 dependencies = [
     { name = "rocm-sdk-device-gfx1032" },
-    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" } },
+    { name = "torch", version = "2.14.0+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" } },
 ]
 wheels = [
-    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1032/amd_torch_device_gfx1032-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
-    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1032/amd_torch_device_gfx1032-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1032/amd_torch_device_gfx1032-2.14.0%2Brocm10.1.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torch-device-gfx1032/amd_torch_device_gfx1032-2.14.0%2Brocm10.1.0-cp314-cp314-win_amd64.whl" },
 ]
 
 [[package]]
 name = "amd-torchvision-device-gfx1032"
-version = "0.29.2+rocm10.2.0"
+version = "0.29.2+rocm10.1.0"
 source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }
 dependencies = [
     { name = "rocm-sdk-device-gfx1032" },
-    { name = "torchvision", version = "0.29.2+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" } },
+    { name = "torchvision", version = "0.29.2+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" } },
 ]
 wheels = [
-    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torchvision-device-gfx1032/amd_torchvision_device_gfx1032-0.29.2%2Brocm10.2.0-py3-none-linux_x86_64.whl" },
-    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torchvision-device-gfx1032/amd_torchvision_device_gfx1032-0.29.2%2Brocm10.2.0-py3-none-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torchvision-device-gfx1032/amd_torchvision_device_gfx1032-0.29.2%2Brocm10.1.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/amd-torchvision-device-gfx1032/amd_torchvision_device_gfx1032-0.29.2%2Brocm10.1.0-py3-none-win_amd64.whl" },
 ]
 
 [[package]]
@@ -327,31 +327,33 @@ wheels = [
 
 [[package]]
 name = "chardet"
-version = "7.7.0"
+version = "7.8.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/47/92/3d893ac5d338b9a9af34c5b517d77492dcea8a10254254eead4215a96f3f/chardet-7.7.0.tar.gz", hash = "sha256:0ba38a05201b0abf7570c12d8af45c30b2af835bd5cc52bfc7105082eda82c1e", size = 1008480, upload-time = "2026-10-18T00:06:25.352Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/56/25/a608572652722e09ece8dcc078b86ecb4a6d21d5b6e8cec99c76ff5c38cf/chardet-7.8.0.tar.gz", hash = "sha256:6151f924ce02ecd5309740338e8b20968dfdc275ddaa2aa7fc8541ef2c208935", size = 1116570, upload-time = "2026-12-24T00:33:40.597Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1a/61/800a9442f352912c86f2a00de84fd6914dd9353d29091b1e223e7c08850e/chardet-7.7.0-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:ad286a0654ae7477bc454a1dee4f396cb28adffeacc6bc7d4412f607c73de0c3", size = 1200940, upload-time = "2026-10-18T00:05:54.59Z" },
-    { url = "https://files.pythonhosted.org/packages/fb/92/3c6ce24dd68c626cc6aa0b5953c2aebb1d853c7b07d3535f0300b7428288/chardet-7.7.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:4f67f20c9ad3f3024bf71d4aae1d25722b12da921ca9586f3cce7a4639695aa0", size = 1173087, upload-time = "2026-10-18T00:05:56.257Z" },
-    { url = "https://files.pythonhosted.org/packages/4d/32/5a952b376c00dda01465b396958a8985916d9a9293a772d6bda2c37f2cc5/chardet-7.7.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a05667635c0496dab47eca8c845c044d1da6d74d34a9bf687199c9c53a38119d", size = 1624001, upload-time = "2026-10-18T00:05:57.832Z" },
-    { url = "https://files.pythonhosted.org/packages/04/f7/09296ca1d4621c9c2766d074822035eee6aebb79eff80c0af3bd96283d05/chardet-7.7.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:79eec5af9d7715334695254234c8d7c29165841526c11083951d9b9f6458e372", size = 1653785, upload-time = "2026-10-18T00:05:59.379Z" },
-    { url = "https://files.pythonhosted.org/packages/cb/08/80571baad57db2962d6931b3ee1828c82e3e14e9b3464f80532f536e23ac/chardet-7.7.0-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:4167165812219e70f311083a8e06e3b627ed5b27aa8c15c3fdd56f350fd3213e", size = 1582280, upload-time = "2026-10-18T00:06:00.825Z" },
-    { url = "https://files.pythonhosted.org/packages/18/82/3c07070fdcf3c4263e16680c90e9af7c2cd2e5e59cfb1d372efa60fde8cc/chardet-7.7.0-cp314-cp314-win_amd64.whl", hash = "sha256:546180f6170da39778069d16130449a9cff49a8fe144535947d1ef26f5330b96", size = 1310108, upload-time = "2026-10-18T00:06:02.342Z" },
-    { url = "https://files.pythonhosted.org/packages/1b/b0/d703d408c7f8931b1564110078fc3dcff9825a159990fa69b80da52be160/chardet-7.7.0-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:a4c2e83b09a540a4d33279d2bee8ed3bfd57ac6645b359ae8b8afd5b4578c3c2", size = 1237782, upload-time = "2026-10-18T00:06:03.763Z" },
-    { url = "https://files.pythonhosted.org/packages/d8/3e/0eafeebd53eb096400f75138ab18614ab5be12b8794b76dd4b35ef1a8e05/chardet-7.7.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:259dd55b1ba05a66868151a42663483763046a3e6579bde6b0aa65d834635b5a", size = 1207710, upload-time = "2026-10-18T00:06:05.221Z" },
-    { url = "https://files.pythonhosted.org/packages/b8/8d/3c200098027def56be1b6443a10c72efe013a42eb76444d889c809890ca5/chardet-7.7.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:56e5a5c782548b301b44371de327115d13a08de391ddaf9db4ac420d8511c5d7", size = 1660832, upload-time = "2026-10-18T00:06:06.619Z" },
-    { url = "https://files.pythonhosted.org/packages/08/81/02f98389fa72345f40d23d69c2d857511d11a0911779a7cf8ed1cecb5037/chardet-7.7.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:d227d2aa329fcf848f4640ed9a4d99e1753840c1cfa19f7ca5a48f30c03982ad", size = 1678291, upload-time = "2026-10-18T00:06:08.196Z" },
-    { url = "https://files.pythonhosted.org/packages/5e/24/0ae866b759a148d0f6087ffb30920a2b956653d0d455b4be93026edbee95/chardet-7.7.0-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:c4a591b2dbfc0a047f8d60331c2fbfb4c3589911000406666a3085fa7d5da69f", size = 1200696, upload-time = "2026-10-18T00:06:09.701Z" },
-    { url = "https://files.pythonhosted.org/packages/e0/a6/5e0a1f56aca6c44b562d05d9e360f31b5a8f4b311d940a324fa337d277ba/chardet-7.7.0-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:eb625c3ab2386ca7f3be9ac2b9b822f4c5b792595c8bb8100b3b6ea68120e92c", size = 1172821, upload-time = "2026-10-18T00:06:11.04Z" },
-    { url = "https://files.pythonhosted.org/packages/89/05/868f52672cde7e188a7333f3f65deaa62f5acbfcf0f81f3582013776e8ad/chardet-7.7.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ddedfb252d05c86c2d6e9a3090f8bd574876bbd39679e7c588ed57d21595c097", size = 1625481, upload-time = "2026-10-18T00:06:12.499Z" },
-    { url = "https://files.pythonhosted.org/packages/f9/12/2b3a006ae31a7ab4ccac11a00abb27af23b4a5d57ddb00e937375e747a2a/chardet-7.7.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:42c4d8a2dc8abcc067417adc13c2f64f48482e48ce48e3af769b5a44214e5a5c", size = 1660352, upload-time = "2026-10-18T00:06:13.977Z" },
-    { url = "https://files.pythonhosted.org/packages/b6/f0/f995a2873a78aa3ec8308f02e61f0717deb4b01c8f1a74c2da329f325925/chardet-7.7.0-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:78db6186c1e73d38a2106cdcbbc8f43612eaed9ef8bc4adaf0fe67b6e8a2049d", size = 1597363, upload-time = "2026-10-18T00:06:15.492Z" },
-    { url = "https://files.pythonhosted.org/packages/4a/7b/22b916b52c7bc4eb076ba1736ea9b99cf1065ebb7b56d356409144887c73/chardet-7.7.0-cp315-cp315-win_amd64.whl", hash = "sha256:8f1d611f15530e1642856d91b7aa259851466d7e961f27b888921e7e29718edb", size = 1309528, upload-time = "2026-10-18T00:06:16.845Z" },
-    { url = "https://files.pythonhosted.org/packages/02/2f/ccaf5ffa0c8adca280e2687d75524cc07113a0df70cbf542da3445f2b300/chardet-7.7.0-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:1db39957379a801cf1798a5e50cdb3d3fc32683e23c4166ecfa157b980d1931e", size = 1236698, upload-time = "2026-10-18T00:06:18.191Z" },
-    { url = "https://files.pythonhosted.org/packages/0d/7e/32f45f7ddeb27d94feb529a1a23e5a38a6d3614d12e23f0c89a9eb89098b/chardet-7.7.0-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:7f3b2ca3bac2bdbe42c4dfe7a2888c4b98e2e86a83ddb631960b229d1980979e", size = 1207247, upload-time = "2026-10-18T00:06:19.751Z" },
-    { url = "https://files.pythonhosted.org/packages/26/40/8c1ab360c39a0bb823786e8934984cbc3e83076dfce2a7f3760086ef778c/chardet-7.7.0-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:80db1c109e6e3c102ac589897449437ea2edf26dda1042a3ff669368e21d90e5", size = 1653659, upload-time = "2026-10-18T00:06:21.189Z" },
-    { url = "https://files.pythonhosted.org/packages/1b/3e/bd5c25f525ff2466e6365cbfb098f928761357331b884eebc92ac50f8878/chardet-7.7.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:091f50d3567b1a066f797835ee5367dbcf3cb77c5e56993b3f61b28264b8e6f8", size = 1677031, upload-time = "2026-10-18T00:06:22.564Z" },
-    { url = "https://files.pythonhosted.org/packages/cc/75/88a3eb36264375ff951bd2f9397c409727ab6aa6a18e1bd933851571d421/chardet-7.7.0-py3-none-any.whl", hash = "sha256:11cf9b719ea3675a2a7d8a3071bbe4d7ea24b26bfe39a51588d515ddd05cacad", size = 706680, upload-time = "2026-10-18T00:06:24.018Z" },
+    { url = "https://files.pythonhosted.org/packages/08/d7/7b82f3527f9bf04399045359943c299c9af9f1904cbf70c993480202035a/chardet-7.8.0-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:02a33d0b44c148e414fb7cb7c80992316aed7b6b5dbebe066b788161b8a864b0", size = 1309226, upload-time = "2026-12-24T00:33:07.506Z" },
+    { url = "https://files.pythonhosted.org/packages/52/bc/d397891eb2856d0600b9a98c81ef652ddeeb0564c9caf8bc46baa6438819/chardet-7.8.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:cde8c0b8ac7b71744061605d07b44c7c8fa18d8b120162416d000c771925dac5", size = 1274567, upload-time = "2026-12-24T00:33:09.134Z" },
+    { url = "https://files.pythonhosted.org/packages/f0/19/166800d3f9fffd9a0fea56b792fbfafe260193b37fac7564d4f1f67edeea/chardet-7.8.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:5598532b743a97dbd0fa67b5378523b8c139a0c3ef8e541a2db57c8ae1433057", size = 1781406, upload-time = "2026-12-24T00:33:10.864Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/76/5aa3c4898a51815a4f089c32238ac09b62a44f680715a60597fa1ee93a02/chardet-7.8.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:7ad0725ab97cf9dd1acdc65f7d0442ad138250dcfc4e6c0394e954ec09107bae", size = 1814966, upload-time = "2026-12-24T00:33:12.241Z" },
+    { url = "https://files.pythonhosted.org/packages/be/fd/abd8882a725026c937c185afbca502193a078b4318cf4346619a7e842ef5/chardet-7.8.0-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:063469da0a4f22fe4b83811feed0ed84985a2b95dbbb6a3baca02e2aa3b69085", size = 1747190, upload-time = "2026-12-24T00:33:13.504Z" },
+    { url = "https://files.pythonhosted.org/packages/c0/1e/67a4eba25736d9675b4b7f416c854734a6c3931048d9c866c89bd7790bdf/chardet-7.8.0-cp314-cp314-win_amd64.whl", hash = "sha256:4fa6a079c1b07ee50bbef5fedca9f13b853c9d782b37cd38e43e833281b00aea", size = 1402843, upload-time = "2026-12-24T00:33:14.797Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/e5/5c5b43c0c9fcd5fe3875aabf02ee4744720e076e7634816ffa535a7100f5/chardet-7.8.0-cp314-cp314-win_arm64.whl", hash = "sha256:94cc3557e5730af3c1ddd235b4e74122bec8a5f4b515886b9d90f730ffe1e91c", size = 1395935, upload-time = "2026-12-24T00:33:16.058Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/9e/c8bef90d6398b473568bac31e172fbe6ab239c321a76a6e6eec8c2453e48/chardet-7.8.0-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:2e4b7d61ed6eb6228f7d19e90e1e2eca8eb0a4c4fab62e932f2ce0e58087d94b", size = 1358425, upload-time = "2026-12-24T00:33:17.5Z" },
+    { url = "https://files.pythonhosted.org/packages/fc/cc/63dbe38a6333fe0b09c5b491e32fb6ed4a83455d0809a4c9b87bbec8a1d9/chardet-7.8.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:ebafd1ba3e6da9ee368e3e8474d13d95547cd86a0797c36d109242d237205960", size = 1317757, upload-time = "2026-12-24T00:33:19Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/a2/c93382e1fdf19084ab29ff1d4487037cb92f79c0ff72318795deee2c8098/chardet-7.8.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:9a5d87c05e4a86959a9c3be0612938e9b0da74ff5e0a7f5662ca4b95c4c5abcb", size = 1778897, upload-time = "2026-12-24T00:33:20.209Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/3e/329ab51c0edcff62cc52b4329d6aa6c5111811d45a337ebaf7bcf1af1533/chardet-7.8.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b016e1eb2407f33784c8f15658cb648dda7a34cc8a6b6f7a2bb73c06d01da36a", size = 1795519, upload-time = "2026-12-24T00:33:21.62Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/c1/74b99acb698fa2e764d1ed44c8b88b2ec45d8b8dd341da37b354085cd2bc/chardet-7.8.0-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:8ff4877253fbe9d8a0d58cba7c17d85d795f50ab22a3da93f3d1d7e4ad1ea339", size = 1308929, upload-time = "2026-12-24T00:33:23.228Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/ee/ee01e1ee8c63552f45f4a395d56986e21741cdb2c809561e14665bbe61c7/chardet-7.8.0-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:73d6216036bf6fc25657e509ca59d5fc9dff90c29a9ac6c8ccc8c2b32736fd6b", size = 1274611, upload-time = "2026-12-24T00:33:24.423Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/44/ec2bc3c3ae509bd3f8c90824ccb589a2bb871a546a8e198024826302e947/chardet-7.8.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1a477557af5a95df96abd8c6697c9422b392e31d0dc448118c24a8e9dcabd62d", size = 1782213, upload-time = "2026-12-24T00:33:25.675Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/0e/b358d116459c25556d33ed8435749ccc19cd5a98c5a6a1446eae3da13af5/chardet-7.8.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c46043536843bfc9693a3e0e3f648235c5ab1ff0a3c9c3f870aa6c5627e6712c", size = 1820502, upload-time = "2026-12-24T00:33:26.91Z" },
+    { url = "https://files.pythonhosted.org/packages/17/67/1516f1120e93cc47817f739f090e937844d5ef8ef2885ed321a195728bb1/chardet-7.8.0-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:44bf4de85166fac493958a59aeada47e11d00813cd80119fe25766d20b158e02", size = 1759405, upload-time = "2026-12-24T00:33:28.404Z" },
+    { url = "https://files.pythonhosted.org/packages/69/21/c7c72a0ce49a51579efcf263a413cce47f45e4323dbdfec8bbb814b71bde/chardet-7.8.0-cp315-cp315-win_amd64.whl", hash = "sha256:60bdbf812f73948721f2f5ad144d3f830ac919c50dde889acf102fdfc7619ed2", size = 1402641, upload-time = "2026-12-24T00:33:29.859Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/c4/22cf110abe9b10f545487a660250266161b1e9ac5fc00f9904be523edeee/chardet-7.8.0-cp315-cp315-win_arm64.whl", hash = "sha256:2583ef6ab3e599b0b2e3922599f2d990ddfa172fd6ac046b8e2fe18f9e1490a4", size = 1395380, upload-time = "2026-12-24T00:33:31.131Z" },
+    { url = "https://files.pythonhosted.org/packages/07/30/cc1886edf1f442b86413995e6b5aacefbc15d8330866319351ea9dfd5aa1/chardet-7.8.0-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:039e8a1fb53bd764fba225aeb47b449f4b6fa587b9783f62f2523e1fd9216d26", size = 1357106, upload-time = "2026-12-24T00:33:32.457Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/1b/4fb8887af08fd315d20135260190929d55ccfc12730be30bbbb803b33a78/chardet-7.8.0-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:62f5f6541427282e2726ea0419cc2c44aa7ab66544cdd731523b9e637fae3099", size = 1317342, upload-time = "2026-12-24T00:33:34.062Z" },
+    { url = "https://files.pythonhosted.org/packages/ff/6c/c1ef086fcf7d206460918d5ddd799c7ee01b6a8808e867cc14f4fc339215/chardet-7.8.0-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:315243412151538ab81b28d1f05ab7e6d03be19b1e428d2f1c6f1b4551bb0f1f", size = 1771271, upload-time = "2026-12-24T00:33:35.94Z" },
+    { url = "https://files.pythonhosted.org/packages/97/52/b523c0c0351736c893ad2e291d6cdb76879d249e8fc49cc4200f12ea5d24/chardet-7.8.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5f2b8718c4324f17f1c6668811782d0e56635874bd11d48df7faafedfe9df7c2", size = 1793985, upload-time = "2026-12-24T00:33:37.379Z" },
+    { url = "https://files.pythonhosted.org/packages/59/19/700d651d8c439d5558b909276bb4c957b5b0da5096b142a0ade252b7dab9/chardet-7.8.0-py3-none-any.whl", hash = "sha256:e3cb7e2dd1522269dc1ac66be97f7c15275d302d08038e43d1cf605fbc63bd11", size = 739534, upload-time = "2026-12-24T00:33:39.024Z" },
 ]
 
 [[package]]
@@ -573,10 +575,10 @@ wheels = [
 
 [[package]]
 name = "cuda-pathfinder"
-version = "1.10.1"
+version = "1.10.2"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4f/1c/44888af10552b71c3b2cd810de38f11b4832f6625ebe5a18ad5bee77ea08/cuda_pathfinder-1.10.1-py3-none-any.whl", hash = "sha256:54c5ae13b720864004609693c8db3f239e64ff16639a47a183ca85796e94605e", size = 65109, upload-time = "2026-12-18T19:44:06.764Z" },
+    { url = "https://files.pythonhosted.org/packages/57/a1/f429c98a636585afdbfdbcc54b60572b5f355326e2e4d4137640d4fa8bb3/cuda_pathfinder-1.10.2-py3-none-any.whl", hash = "sha256:8852df4715c81592b3eda8aa51dc5c1303116507eda5f4e0250305628ae8c8af", size = 65121, upload-time = "2026-12-22T20:24:08.011Z" },
 ]
 
 [[package]]
@@ -887,7 +889,7 @@ wheels = [
 
 [[package]]
 name = "gdown"
-version = "7.0.0"
+version = "7.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
@@ -896,9 +898,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d1/87/46ced65dc7867d4ee00f7be46eb6b2b9f96174f5e4301694d4ddb6d2fd9f/gdown-7.0.0.tar.gz", hash = "sha256:6e6d45ae0258049735a3d18c25cb1de4add9bf672e0c4bb11c53cd0cc9a270c4", size = 367655, upload-time = "2026-12-17T06:08:11.664Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/cd/0e/c79690fe50dcd123d30e135ad1c7239706d7b90eebeb3c32bf3bac15bf57/gdown-7.0.1.tar.gz", hash = "sha256:c47e37cb7dbeec4f98af17591eded9526b3b725941f726bf90df69d481e15125", size = 367953, upload-time = "2026-12-22T02:59:54.919Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/72/91/d3185f6f27df41c1a71b6485e425a71dce543dc0afc5647aefcdf798fbb0/gdown-7.0.0-py3-none-any.whl", hash = "sha256:6559a0a326f4903183d00469ce1eebf14d4880e28200f6ddb1ff4f6f1a2ec04a", size = 53103, upload-time = "2026-12-17T06:08:10.536Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/37/7a63a5b32b08ef8618398c469bd513f44e69bc37f76e99a2561368668e8a/gdown-7.0.1-py3-none-any.whl", hash = "sha256:4810e3a622595d8a3885e599a6f5538f6cd7fa92e91258e7d2f47bacac45e650", size = 53144, upload-time = "2026-12-22T02:59:53.785Z" },
 ]
 
 [[package]]
@@ -910,7 +912,7 @@ dependencies = [
     { name = "pyyaml" },
     { name = "supervisely" },
     { name = "ultralytics", version = "8.4.123", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "ultralytics", version = "8.4.251", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "ultralytics", version = "8.4.255", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 
 [package.optional-dependencies]
@@ -926,11 +928,11 @@ rocm-gfx1032 = [
     { name = "rocm-sdk-core" },
     { name = "rocm-sdk-device-gfx1032" },
     { name = "rocm-sdk-libraries" },
-    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, extra = ["device-gfx1032"], marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "torch", version = "2.14.0+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, extra = ["device-gfx1032"], marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
     { name = "torchcodec", version = "1.0.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "torchcodec", version = "1.0.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "torchvision", version = "0.29.2+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, extra = ["device-gfx1032"], marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "triton", version = "3.9.0+git0a6e13e6.rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" } },
+    { name = "torchvision", version = "0.29.2+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, extra = ["device-gfx1032"], marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "triton", version = "3.8.0+git669b31ac.rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" } },
 ]
 
 [package.metadata]
@@ -950,7 +952,7 @@ requires-dist = [
     { name = "torchcodec", marker = "extra == 'rocm-gfx1032'", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "genetic-nn-pruning-edge-devices", extra = "rocm-gfx1032" } },
     { name = "torchvision", marker = "extra == 'cuda'" },
     { name = "torchvision", extras = ["device-gfx1032"], marker = "extra == 'rocm-gfx1032'", index = "https://stable.repo.amd.com/rocm/whl-next/", conflict = { package = "genetic-nn-pruning-edge-devices", extra = "rocm-gfx1032" } },
-    { name = "triton", marker = "extra == 'rocm-gfx1032'", index = "https://stable.repo.amd.com/rocm/whl-next/", conflict = { package = "genetic-nn-pruning-edge-devices", extra = "rocm-gfx1032" } },
+    { name = "triton", marker = "extra == 'rocm-gfx1032'", specifier = "!=3.9.0", index = "https://stable.repo.amd.com/rocm/whl-next/", conflict = { package = "genetic-nn-pruning-edge-devices", extra = "rocm-gfx1032" } },
     { name = "ultralytics", specifier = ">=8.4.123" },
 ]
 provides-extras = ["cuda", "rocm-gfx1032"]
@@ -1090,15 +1092,15 @@ wheels = [
 
 [[package]]
 name = "httpcore2"
-version = "2.18.1"
+version = "2.18.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "h11" },
     { name = "truststore" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz", hash = "sha256:102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e", size = 72736, upload-time = "2026-12-07T12:51:55.224Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz", hash = "sha256:a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d", size = 72949, upload-time = "2026-12-23T19:01:52.039Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3a/99/f09b0debe5548a1c72bda118309d664b281d463670d7afc54094e21784ab/httpcore2-2.18.1-py3-none-any.whl", hash = "sha256:7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252", size = 87299, upload-time = "2026-12-07T12:51:52.188Z" },
+    { url = "https://files.pythonhosted.org/packages/83/18/be7c49a7aa79290e42d8458b6d011d6f10f08f5d2f610fe9a35ed973cf60/httpcore2-2.18.2-py3-none-any.whl", hash = "sha256:cd1679a427a9ae15145b8c5489d38f1a2e3eaf800c6172ad5047c4eb0fececf9", size = 87423, upload-time = "2026-12-23T19:01:49.031Z" },
 ]
 
 [[package]]
@@ -1184,7 +1186,7 @@ http2 = [
 
 [[package]]
 name = "httpx2"
-version = "2.18.1"
+version = "2.18.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio", marker = "sys_platform != 'emscripten' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
@@ -1193,9 +1195,9 @@ dependencies = [
     { name = "idna" },
     { name = "truststore", marker = "sys_platform != 'emscripten' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/07/34/15ac43ec1628a2528169ae86189ebdfa59bf7987e75fe3060a858f3c0902/httpx2-2.18.1.tar.gz", hash = "sha256:f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6", size = 106142, upload-time = "2026-12-07T12:51:56.39Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz", hash = "sha256:2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db", size = 107336, upload-time = "2026-12-23T19:01:53.317Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ec/bc/be583006efe6a5bd50d64d3bbbea90d2bd42a5541868eda4d13359e17d18/httpx2-2.18.1-py3-none-any.whl", hash = "sha256:72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372", size = 99428, upload-time = "2026-12-07T12:51:53.786Z" },
+    { url = "https://files.pythonhosted.org/packages/89/cf/47238c5b6763fb4467dd13e2b5a2c17b95bf96838280421a8f9818655c9b/httpx2-2.18.2-py3-none-any.whl", hash = "sha256:fd5a5442460e9ee9ca8c20cb8a804353a6405b53ede0deb63eecc530e357acc9", size = 100319, upload-time = "2026-12-23T19:01:50.627Z" },
 ]
 
 [[package]]
@@ -1209,11 +1211,11 @@ wheels = [
 
 [[package]]
 name = "hyperframe"
-version = "6.2.0"
+version = "6.2.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/90/be/9d9fb776e6789acec43efbc0b22b311fc5390397712d1c55ed4036dbd4b2/hyperframe-6.2.0.tar.gz", hash = "sha256:80a5e52b7efc9c70297820a50cf413effc0c64be2a3c8debbb8a9d9a7c24e84f", size = 34490, upload-time = "2026-12-20T15:47:00.558Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e1/6c/ff793f5b8bc5e8548f83a26ef776df7490610cd7a6d0678319b3d6aa4e7b/hyperframe-6.2.1.tar.gz", hash = "sha256:658cb6ca4f0e58c48650f696e47f77cb4245c717f0ecb26b07eb6adabdc6f12f", size = 33644, upload-time = "2026-12-21T21:48:21.21Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3c/9b/fdd8ecd75ecb096ca69ee56962c0cf6a91cf4e6f20a1c3a9c6e524bc54b0/hyperframe-6.2.0-py3-none-any.whl", hash = "sha256:85989d88c5a03aefbd2188baabf662dd7940f8039d4d8196ebd69b36958f9046", size = 15029, upload-time = "2026-12-20T15:46:59.244Z" },
+    { url = "https://files.pythonhosted.org/packages/18/6c/31deaac7f35779d8541a3053dbfbca682426627024b81610ef6698e8252a/hyperframe-6.2.1-py3-none-any.whl", hash = "sha256:2526f48201aab9a75fc3dd3a8d7aa59c261b0e2d9207b4117c09a3b3cd9bcfb2", size = 15024, upload-time = "2026-12-21T21:48:19.961Z" },
 ]
 
 [[package]]
@@ -1306,11 +1308,11 @@ wheels = [
 
 [[package]]
 name = "jsonpointer"
-version = "3.12"
+version = "3.13"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/46/cb/2c3112a061a718d93866c2555dad1e9d53865e4703d0f3be550d252b277b/jsonpointer-3.12.tar.gz", hash = "sha256:7a3dcc11b64053eaa9c549e85e413f8d40a075215f793a331bed9182a14251ae", size = 23217, upload-time = "2026-11-11T09:34:22.894Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/db/9c/b1914e246ab90ff7eee219784af6251debfa22afd154178f914943aa698a/jsonpointer-3.13.tar.gz", hash = "sha256:55582f38c602adab3fb6866643d5aa60c5744c716f1aec98f943f3d5bccebf20", size = 24025, upload-time = "2026-12-23T09:15:40.26Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/72/07/3c953fceee478798f6bdf7b39e0da0793f437e8b5f9e9e1360fba32fb25c/jsonpointer-3.12-py3-none-any.whl", hash = "sha256:89f391335ee2719ae72149e1bf30a4d4c7c5d92f15a3f53faa8d20cc7c6c7f19", size = 10562, upload-time = "2026-11-11T09:34:21.711Z" },
+    { url = "https://files.pythonhosted.org/packages/da/ff/e7a00ac6c2b2d9dbbe6726e3fa8ceedb3c06a6a02eb2861f920bf6258651/jsonpointer-3.13-py3-none-any.whl", hash = "sha256:692647a7b826f64d834c113338178b1f30517ca186f1bc784dbdb69c81d0ad52", size = 10686, upload-time = "2026-12-23T09:15:39.273Z" },
 ]
 
 [[package]]
@@ -2405,11 +2407,11 @@ wheels = [
 
 [[package]]
 name = "pygments"
-version = "2.21.0"
+version = "2.21.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz", hash = "sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c", size = 5005329, upload-time = "2026-08-17T08:02:48.824Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz", hash = "sha256:53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d", size = 5025033, upload-time = "2026-12-22T15:22:01.358Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl", hash = "sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9", size = 1250147, upload-time = "2026-08-17T08:02:44.912Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/69/7571ad1e4f4bc84a53d917d18e4cf0b75c2c71b2ee5baeb44637a91c47f6/pygments-2.21.1-py3-none-any.whl", hash = "sha256:25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6", size = 1256096, upload-time = "2026-12-22T15:21:59.604Z" },
 ]
 
 [[package]]
@@ -2667,12 +2669,12 @@ wheels = [
 
 [[package]]
 name = "rocm"
-version = "10.2.0"
+version = "10.1.0"
 source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }
 dependencies = [
     { name = "rocm-sdk-core", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
 ]
-sdist = { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm/rocm-10.2.0.tar.gz" }
+sdist = { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm/rocm-10.1.0.tar.gz" }
 
 [package.optional-dependencies]
 libraries = [
@@ -2689,32 +2691,32 @@ wheels = [
 
 [[package]]
 name = "rocm-sdk-core"
-version = "10.2.0"
+version = "10.1.0"
 source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }
 wheels = [
-    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-core/rocm_sdk_core-10.2.0-py3-none-linux_x86_64.whl" },
-    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-core/rocm_sdk_core-10.2.0-py3-none-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-core/rocm_sdk_core-10.1.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-core/rocm_sdk_core-10.1.0-py3-none-win_amd64.whl" },
 ]
 
 [[package]]
 name = "rocm-sdk-device-gfx1032"
-version = "10.2.0"
+version = "10.1.0"
 source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }
 dependencies = [
     { name = "rocm-sdk-libraries" },
 ]
 wheels = [
-    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1032/rocm_sdk_device_gfx1032-10.2.0-py3-none-linux_x86_64.whl" },
-    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1032/rocm_sdk_device_gfx1032-10.2.0-py3-none-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1032/rocm_sdk_device_gfx1032-10.1.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1032/rocm_sdk_device_gfx1032-10.1.0-py3-none-win_amd64.whl" },
 ]
 
 [[package]]
 name = "rocm-sdk-libraries"
-version = "10.2.0"
+version = "10.1.0"
 source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }
 wheels = [
-    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.2.0-py3-none-linux_x86_64.whl" },
-    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.2.0-py3-none-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.1.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.1.0-py3-none-win_amd64.whl" },
 ]
 
 [[package]]
@@ -2963,7 +2965,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/f3/1f/1241aa3d66e8dc161
 
 [[package]]
 name = "supervisely"
-version = "6.74.70"
+version = "6.74.71"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -3019,9 +3021,9 @@ dependencies = [
     { name = "websockets" },
     { name = "zstd" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/dd/cf/3ca1241df884d42f3c22f570b443b8ff5ff81effd6ff17148528f612d0f1/supervisely-6.74.70.tar.gz", hash = "sha256:ea9175607b68220641c4fa84c1bc7bb2c741686a41fb1d20bd53126ebf3b994e", size = 2609376, upload-time = "2026-12-21T12:40:59.557Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/55/3a/d75dfd133ef07e2d1126fc660fb95847fc06301c9ea7217db89594ba12a3/supervisely-6.74.71.tar.gz", hash = "sha256:dd8f390ea332da28084eae817ea6ca07b1dd9fd57516136d8c98b573679d4f3b", size = 2609942, upload-time = "2026-12-22T12:00:41.912Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e7/4b/07344664291edf05d839935eac56f680e5fc47d73cdcfa751ec972f40db4/supervisely-6.74.70-py3-none-any.whl", hash = "sha256:2c01a8c411fe705fa0b71fec227c0165f3663d2e44b82408c5aed567e415388d", size = 3102756, upload-time = "2026-12-21T12:40:56.822Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/d7/e2d29480e01b7cccb755bea930a82c34a66d417bd783e92836cd6ef54c9d/supervisely-6.74.71-py3-none-any.whl", hash = "sha256:8f738ff861efa2bd22eff8d325182525b69bc664a2801db7ee200422bd077519", size = 3103832, upload-time = "2026-12-22T12:00:38.897Z" },
 ]
 
 [[package]]
@@ -3056,7 +3058,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/63/17/04d2d3e30e2bc5a3e
 
 [[package]]
 name = "torch"
-version = "2.15.0+rocm10.2.0"
+version = "2.14.0+rocm10.1.0"
 source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }
 resolution-markers = [
     "sys_platform == 'win32'",
@@ -3072,12 +3074,12 @@ dependencies = [
     { name = "rocm-bootstrap", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
     { name = "setuptools", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
     { name = "sympy", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "triton", version = "3.9.0+git0a6e13e6.rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "triton", version = "3.8.0+git669b31ac.rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
     { name = "typing-extensions", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
 ]
 wheels = [
-    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torch/torch-2.15.0%2Brocm10.2.0-cp314-cp314-linux_x86_64.whl" },
-    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torch/torch-2.15.0%2Brocm10.2.0-cp314-cp314-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torch/torch-2.14.0%2Brocm10.1.0-cp314-cp314-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torch/torch-2.14.0%2Brocm10.1.0-cp314-cp314-win_amd64.whl" },
 ]
 
 [package.optional-dependencies]
@@ -3097,20 +3099,20 @@ resolution-markers = [
 dependencies = [
     { name = "cuda-bindings", marker = "(python_full_version < '3.15' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (python_full_version < '3.15' and sys_platform == 'linux' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (python_full_version >= '3.15' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "cuda-toolkit", extra = ["cudart", "cufft", "cufile", "cupti", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'linux' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "filelock", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "fsspec", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "jinja2", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "networkx", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "filelock" },
+    { name = "fsspec" },
+    { name = "jinja2" },
+    { name = "networkx" },
     { name = "nvidia-cublas", marker = "(sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'linux' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "nvidia-cudnn-cu13", marker = "(sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'linux' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "nvidia-cusolver", marker = "(sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'linux' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "nvidia-cusparselt-cu13", marker = "(sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'linux' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "nvidia-nccl-cu13", marker = "(sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'linux' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "nvidia-nvshmem-cu13", marker = "(sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'linux' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "setuptools", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "sympy", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "setuptools" },
+    { name = "sympy" },
     { name = "triton", version = "3.9.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.16' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (python_full_version < '3.16' and sys_platform == 'linux' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (python_full_version >= '3.16' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "typing-extensions", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "typing-extensions" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/75/bf/532504e94181b2663b30d033b3dee194d1e14a6ee0f85a81e46d381a71bb/torch-2.16.0-cp314-cp314-macosx_14_0_arm64.whl", hash = "sha256:d2187bb66749b9d65c567b829badbd1188ebff1bbecdca4311c783394e765fc6", size = 125026775, upload-time = "2026-12-17T15:31:47.833Z" },
@@ -3182,9 +3184,9 @@ resolution-markers = [
     "sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "numpy", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "pillow", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "numpy" },
+    { name = "pillow" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" } },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/ec/ce97c46e5322b588b95be388f2c21878d014ca20838478e7aab59edd128a/torchvision-0.29.2-py3-none-macosx_14_0_arm64.whl", hash = "sha256:d412494ff011f24c884a3cffd33eba1cb45a0299d4e26c1e175113f9d3b3ebc7", size = 1823414, upload-time = "2026-10-28T15:21:31.892Z" },
@@ -3195,7 +3197,7 @@ wheels = [
 
 [[package]]
 name = "torchvision"
-version = "0.29.2+rocm10.2.0"
+version = "0.29.2+rocm10.1.0"
 source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }
 resolution-markers = [
     "sys_platform == 'win32'",
@@ -3206,11 +3208,11 @@ dependencies = [
     { name = "numpy", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
     { name = "pillow", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
     { name = "rocm-bootstrap", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "torch", version = "2.14.0+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
 ]
 wheels = [
-    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torchvision/torchvision-0.29.2%2Brocm10.2.0-py3-none-linux_x86_64.whl" },
-    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torchvision/torchvision-0.29.2%2Brocm10.2.0-py3-none-win_amd64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torchvision/torchvision-0.29.2%2Brocm10.1.0-py3-none-linux_x86_64.whl" },
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/torchvision/torchvision-0.29.2%2Brocm10.1.0-py3-none-win_amd64.whl" },
 ]
 
 [package.optional-dependencies]
@@ -3303,6 +3305,19 @@ wheels = [
 
 [[package]]
 name = "triton"
+version = "3.8.0+git669b31ac.rocm10.1.0"
+source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }
+resolution-markers = [
+    "sys_platform == 'win32'",
+    "sys_platform != 'darwin' and sys_platform != 'win32'",
+    "sys_platform == 'darwin'",
+]
+wheels = [
+    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/triton/triton-3.8.0%2Bgit669b31ac.rocm10.1.0-cp314-cp314-linux_x86_64.whl" },
+]
+
+[[package]]
+name = "triton"
 version = "3.9.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
@@ -3315,19 +3330,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/26/f5/cdcfdc92a47b3df01759a5172f1fa505aad2b23625ba689fa5883d3ac36e/triton-3.9.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:eab30be40d412e947f3b74b20f50e4f8e07dd11439e7ddc6bd6184cabda2be79", size = 285881516, upload-time = "2026-10-27T18:28:23.251Z" },
     { url = "https://files.pythonhosted.org/packages/63/78/b0e44de35533e5b179ab75a70aad01b5ae012b15ec566064a29c818813e0/triton-3.9.0-cp315-cp315t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:990d43d967bbcc90f973fc17ad9cd7352e67940f41b31d94afd53b9867a3c1a1", size = 263467108, upload-time = "2026-10-27T18:39:28.236Z" },
     { url = "https://files.pythonhosted.org/packages/b7/bb/931550491793a10fef98a305701a1459129edaaf9146820c529509cdcf74/triton-3.9.0-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:bac2ed42a2b7aa232aeec57c2f7b0d88b61a74a29b3bf358f4cec6b20be356f6", size = 285878775, upload-time = "2026-10-27T18:28:33.737Z" },
-]
-
-[[package]]
-name = "triton"
-version = "3.9.0+git0a6e13e6.rocm10.2.0"
-source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }
-resolution-markers = [
-    "sys_platform == 'win32'",
-    "sys_platform != 'darwin' and sys_platform != 'win32'",
-    "sys_platform == 'darwin'",
-]
-wheels = [
-    { url = "https://stable.repo.amd.com/rocm/pytorch/whl-next/triton/triton-3.9.0%2Bgit0a6e13e6.rocm10.2.0-cp314-cp314-linux_x86_64.whl" },
 ]
 
 [[package]]
@@ -3431,10 +3433,10 @@ dependencies = [
     { name = "psutil", marker = "sys_platform == 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "pyyaml", marker = "sys_platform == 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "requests", marker = "sys_platform == 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "torch", version = "2.14.0+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'darwin' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'darwin' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "torchvision", version = "0.29.2+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "torchvision", version = "0.29.2+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "ultralytics-platform", marker = "sys_platform == 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "ultralytics-thop", marker = "sys_platform == 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
@@ -3445,7 +3447,7 @@ wheels = [
 
 [[package]]
 name = "ultralytics"
-version = "8.4.251"
+version = "8.4.255"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "sys_platform == 'win32'",
@@ -3458,28 +3460,28 @@ dependencies = [
     { name = "pillow", marker = "sys_platform != 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "psutil", marker = "sys_platform != 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "requests", marker = "sys_platform != 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "torch", version = "2.14.0+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'darwin' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'darwin' and extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "torchvision", version = "0.29.2+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "torchvision", version = "0.29.2+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "ultralytics-platform", marker = "sys_platform != 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "ultralytics-thop", marker = "sys_platform != 'darwin' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e7/c7/4a32ade7dcab0e1379317616fc47372d33227c263b5a195bef5181a5a092/ultralytics-8.4.251.tar.gz", hash = "sha256:fc34e6787ff0c0ea9af79a11b13dca6f9c50b6581bd73bbb7251ec7b367b516d", size = 1381221, upload-time = "2026-12-20T20:56:20.108Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/79/84/209d86d352b01fb6a381cf2e7cce15aa72bbff7f295205a4e1c586a6642e/ultralytics-8.4.255.tar.gz", hash = "sha256:8f584becf3416b9706988566c806f28f749f44bd67fd4992c668dcbcaf3466e4", size = 1400163, upload-time = "2026-12-24T15:32:54.821Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f9/57/6ee5defaaa180c3022a1e8695b397e86fbcef7a4fd878295b1ecd0dff3fc/ultralytics-8.4.251-py3-none-any.whl", hash = "sha256:a769f5f15b5f77923f8c03e21585532c0ead069d89fce4c6e726275dde39106e", size = 1523785, upload-time = "2026-12-20T20:56:16.03Z" },
+    { url = "https://files.pythonhosted.org/packages/4d/3c/0cf9d7ecaee0571419d12c010e130b08b419612e3ffda2261a217a118340/ultralytics-8.4.255-py3-none-any.whl", hash = "sha256:ac58859347c7722cd6431fcaa10e7dd8302e984ea947c515a6b6d0c101680ac5", size = 1541259, upload-time = "2026-12-24T15:32:51.442Z" },
 ]
 
 [[package]]
 name = "ultralytics-platform"
-version = "0.2.14"
+version = "0.2.21"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx2" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f8/f5/10536a6c99ae75ee838be740694f3b8ae53c78665f6b1d6f5a396f954c5f/ultralytics_platform-0.2.14.tar.gz", hash = "sha256:6f881823491f103351d9ddd32622f1435f54944a1ec795ee96540e93ebf084d9", size = 98327, upload-time = "2026-12-21T00:27:24.067Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/eb/91/a8ce83511964fcb09270175d00912e2b5c3ca98197b2fbf527d009dd18f1/ultralytics_platform-0.2.21.tar.gz", hash = "sha256:bc9cf2678a94f13a949c6c85600c730e83c3c81429312256f2053de93ae9a338", size = 98561, upload-time = "2026-12-23T05:11:20.196Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/90/a0/eb80399c2b5ea14e386115fff667d0201d622615a22bbae08535149a3a1b/ultralytics_platform-0.2.14-py3-none-any.whl", hash = "sha256:41c7fe478658cb188f7d272b9b017493454ec165e53f8724bb272ab4758826f6", size = 109156, upload-time = "2026-12-21T00:27:22.46Z" },
+    { url = "https://files.pythonhosted.org/packages/99/6c/72fc4e4e42a646055e59344813a6701b47a59e5c0bb78de1e0f75f69b887/ultralytics_platform-0.2.21-py3-none-any.whl", hash = "sha256:1f0e01374f010c33e0f41c14c3eca1fddd6e7838e144b4a062e32bb0e34bbf37", size = 109441, upload-time = "2026-12-23T05:11:19.018Z" },
 ]
 
 [[package]]
@@ -3488,7 +3490,7 @@ version = "2.2.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
-    { name = "torch", version = "2.15.0+rocm10.2.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "torch", version = "2.14.0+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
     { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra != 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7d/c7/ec6f03019b3be4db7638fc77f8884c84c515f5304d73a468e823a7a2f6ce/ultralytics_thop-2.2.6.tar.gz", hash = "sha256:fef78836b846c55f682d37c2e413aad481ecf996160b4f716edd9bc72de45bb0", size = 39760, upload-time = "2026-12-17T17:54:38.785Z" }

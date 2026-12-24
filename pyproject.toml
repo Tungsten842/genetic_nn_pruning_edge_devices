@@ -19,7 +19,7 @@ rocm-gfx1032 = [
   "torch[device-gfx1032]",
   "torchvision[device-gfx1032]",
   "torchcodec",
-  "triton",
+  "triton!=3.9.0",
   "amd-torch-device-gfx1032",
   "amd-torchvision-device-gfx1032",
   "rocm-sdk-device-gfx1032",
