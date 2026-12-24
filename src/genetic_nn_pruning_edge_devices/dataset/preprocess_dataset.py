@@ -4,6 +4,10 @@ from ultralytics.data.split import autosplit
 
 
 def main():
+    sly.Project.remove_items_without_objects(
+        "datasets/bdd100k:-images-10k", inplace=True
+    )
+
     sly.Project("datasets/bdd100k:-images-10k", sly.OpenMode.READ).to_yolo(
         "datasets/bdd100k_yolo", task_type="segment"
     )
