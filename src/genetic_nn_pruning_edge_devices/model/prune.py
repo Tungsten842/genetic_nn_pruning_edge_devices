@@ -1,24 +1,80 @@
-from torch import nn
+import operator
+
+import torch
+from torch import fx, nn
 from torch.optim.swa_utils import update_bn
 from ultralytics import YOLO
 from ultralytics.models.yolo.segment import SegmentationTrainer
-from ultralytics.nn.modules.block import Bottleneck
+from ultralytics.nn.modules.block import Attention, C2f
 
 from genetic_nn_pruning_edge_devices.model.evaluate import evaluate
 
 
-# convolutions whose output goes into only one other convolution
-def prunable(net):
-    m = net.model
-    pairs = [
-        (m[0], m[1]),
-        (m[1], m[2].cv1),
-        (m[3], m[4].cv1),
-        (m[5], m[6].cv1),
-        (m[7], m[8].cv1),
-    ]
-    pairs += [(b.cv1, b.cv2) for b in net.modules() if isinstance(b, Bottleneck)]
-    return pairs
+class Tracer(fx.Tracer):
+    traced_func_name = "_predict_once"
+
+    # the attention is not pruned, so torch.fx doesn't look inside it
+    def is_leaf_module(self, m, name):
+        return isinstance(m, Attention) or super().is_leaf_module(m, name)
+
+    # the model only checks options that we don't use
+    def to_bool(self, x):
+        return False
+
+
+# gives a number to every channel and follows it through the model
+def follow_channels(net):
+    for m in net.modules():
+        if isinstance(m, C2f):
+            m.forward = m.forward_split  # torch.fx can't follow chunk()
+
+    out = {}  # channels that come out of each operation
+    layers = {}  # channels that each layer reads and writes
+    tied = []  # channels that can only be removed together
+    read = []  # channels that go into a convolution
+    attention = []  # channels that go into an attention
+    total = 3  # the image
+
+    for node in Tracer().trace(net).nodes:
+        if node.op == "placeholder":
+            out[node] = torch.arange(3)
+        elif node.op == "call_module":
+            m = net.get_submodule(node.target)
+            x = y = out[node.args[0]]
+            if isinstance(m, (nn.Conv2d, nn.ConvTranspose2d)) and m.groups == 1:
+                read.append(x)
+                y = torch.arange(total, total + m.out_channels)
+                total += m.out_channels
+            if isinstance(m, (nn.Conv2d, nn.ConvTranspose2d, nn.BatchNorm2d)):
+                layers[node.target] = x, y
+            if isinstance(m, Attention):
+                attention.append(x)
+            out[node] = y
+        elif node.target is torch.cat:
+            out[node] = torch.cat([out[n] for n in node.args[0]])
+        elif node.target is operator.add:
+            out[node] = out[node.args[0]]
+            tied.append([out[n] for n in node.args])
+        elif node.target == "split":  # the two halves must stay equal
+            out[node] = out[node.args[0]].chunk(2)
+            tied.append(out[node])
+        elif node.target is operator.getitem:
+            out[node] = out[node.args[0]][node.args[1]]
+        elif node.op != "output":
+            out[node] = out[node.args[0]]
+
+    # tied channels become one group, with the number of the first one
+    group = torch.arange(total, device="cuda")
+    for _ in tied:
+        for a, b in tied:
+            group[a] = group[b] = torch.minimum(group[a], group[b])
+    layers = {name: (group[x], group[y]) for name, (x, y) in layers.items()}
+
+    # the outputs of the model don't go into any convolution, so they stay whole
+    prunable = torch.zeros(total, dtype=torch.bool, device="cuda")
+    prunable[group[torch.cat(read)]] = True
+    prunable[group[torch.cat(attention)]] = False
+    return layers, prunable
 
 
 class Pruner:
@@ -33,8 +89,6 @@ class Pruner:
                 batch=8,
                 device="cuda",
                 workers=1,
-                mosaic=0,
-                amp=False,
                 plots=False,
                 name="taylor",
                 exist_ok=True,
@@ -42,9 +96,16 @@ class Pruner:
         )
         trainer._setup_train()
         net = trainer.model.train()
+        self.layers, prunable = follow_channels(net)
+        self.scores = torch.zeros(len(prunable), device="cuda")
 
-        bns = [conv.bn for conv, _ in prunable(net)]
-        self.scores = [0] * len(bns)
+        # one gene for each group of channels, without the layers used only in training
+        used = dict(YOLO(weights).model.fuse(verbose=False).named_modules())
+        genes = {}
+        for name, (_, y) in self.layers.items():
+            if name in used and prunable[y].all():
+                genes[int(y.min())] = y.unique()
+        self.genes = list(genes.values())
 
         for _, batch in zip(range(batches), trainer.train_loader):
             self.images.append(batch["img"])
@@ -52,27 +113,47 @@ class Pruner:
             loss, _ = net(trainer.preprocess_batch(batch))
             loss.sum().backward()
 
-            # first-order Taylor: how much the loss changes without each channel
-            for i, bn in enumerate(bns):
-                change = bn.weight * bn.weight.grad + bn.bias * bn.bias.grad
-                self.scores[i] += change.detach() ** 2
+            # first-order Taylor: how much the loss changes without each group
+            change = torch.zeros_like(self.scores)
+            for name, (_, y) in self.layers.items():
+                m = net.get_submodule(name)
+                if isinstance(m, (nn.BatchNorm2d, nn.ConvTranspose2d)):
+                    c = m.weight * m.weight.grad
+                    if isinstance(m, nn.ConvTranspose2d):  # it has no batchnorm
+                        c = c.sum((0, 2, 3))
+                    c = c + m.bias * m.bias.grad
+                    change.index_add_(0, y, c.detach())
+            self.scores += change**2
 
     def prune(self, chromosome):
+        keep = torch.ones_like(self.scores, dtype=torch.bool)
+        for gene, n in zip(self.genes, chromosome, strict=True):
+            keep[gene] = False
+            keep[gene[self.scores[gene].topk(n).indices]] = True
+
         model = YOLO(self.weights).to("cuda")
-        pairs = prunable(model.model)
+        for name, (x, y) in self.layers.items():
+            m = model.model.get_submodule(name)
+            x, y = keep[x], keep[y]
+            if isinstance(m, nn.BatchNorm2d):
+                m.weight = nn.Parameter(m.weight[y])
+                m.running_mean, m.running_var = m.running_mean[y], m.running_var[y]
+                m.num_features = int(y.sum())
+            else:
+                if isinstance(m, nn.ConvTranspose2d):
+                    m.weight = nn.Parameter(m.weight[x][:, y])
+                elif m.groups == 1:
+                    m.weight = nn.Parameter(m.weight[y][:, x])
+                else:
+                    m.weight = nn.Parameter(m.weight[y])
+                    m.groups = int(y.sum())
+                m.in_channels, m.out_channels = int(x.sum()), int(y.sum())
+            if m.bias is not None:
+                m.bias = nn.Parameter(m.bias[y])
 
-        for (a, b), score, n in zip(pairs, self.scores, chromosome, strict=True):
-            keep = score.topk(n).indices.sort().values
-            conv, bn, next_conv = a.conv, a.bn, b.conv
-
-            conv.weight = nn.Parameter(conv.weight[keep])
-            bn.weight = nn.Parameter(bn.weight[keep])
-            bn.bias = nn.Parameter(bn.bias[keep])
-            bn.running_mean = bn.running_mean[keep]
-            bn.running_var = bn.running_var[keep]
-            next_conv.weight = nn.Parameter(next_conv.weight[:, keep])
-
-            conv.out_channels = bn.num_features = next_conv.in_channels = n
+        for m in model.model.modules():
+            if isinstance(m, C2f):
+                m.c = m.cv1.conv.out_channels // 2  # used by the export
 
         # the old averages of the batchnorms belong to the full model
         update_bn((x.cuda() / 255 for x in self.images), model.model)
@@ -81,9 +162,9 @@ class Pruner:
 
 def main():
     pruner = Pruner("models/model.pt")
-    pruned = pruner.prune(
-        [16, 24, 48, 96, 192, 8, 16, 24, 24, 48, 48, 24, 24, 16, 16, 24, 24, 48]
-    )
+    # about 75% of the channels, in steps of 8
+    chromosome = [max(8, round(len(g) * 0.75 / 8) * 8) for g in pruner.genes]
+    pruned = pruner.prune(chromosome)
 
     for model in (YOLO("models/model.pt"), pruned):
         print("mask mAP50-95:", evaluate(model).seg.map)
