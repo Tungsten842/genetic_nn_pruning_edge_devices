@@ -78,7 +78,7 @@ def follow_channels(net):
 
 
 class Pruner:
-    def __init__(self, weights, batches=50):
+    def __init__(self, weights="models/model.pt", batches=50):
         self.weights = weights
         self.images = []
 
@@ -125,6 +125,10 @@ class Pruner:
                     change.index_add_(0, y, c.detach())
             self.scores += change**2
 
+    # the chromosome of the original model: all the channels of each group
+    def max_channels(self):
+        return [len(gene) for gene in self.genes]
+
     def prune(self, chromosome):
         keep = torch.ones_like(self.scores, dtype=torch.bool)
         for gene, n in zip(self.genes, chromosome, strict=True):
@@ -161,9 +165,9 @@ class Pruner:
 
 
 def main():
-    pruner = Pruner("models/model.pt")
+    pruner = Pruner()
     # about 75% of the channels, in steps of 8
-    chromosome = [max(8, round(len(g) * 0.75 / 8) * 8) for g in pruner.genes]
+    chromosome = [max(8, round(n * 0.75 / 8) * 8) for n in pruner.max_channels()]
     pruned = pruner.prune(chromosome)
 
     for model in (YOLO("models/model.pt"), pruned):
