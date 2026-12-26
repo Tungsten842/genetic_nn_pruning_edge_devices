@@ -1,9 +1,18 @@
+import json
+from pathlib import Path
+
 import supervisely as sly
 import yaml
 from ultralytics.data.split import autosplit
 
 
 def main():
+    # The rectangles repeat objects that already have a polygon
+    for p in Path("datasets/bdd100k:-images-10k").glob("*/ann/*.json"):
+        ann = json.loads(p.read_text())
+        ann["objects"] = [o for o in ann["objects"] if o["geometryType"] != "rectangle"]
+        p.write_text(json.dumps(ann))
+
     sly.Project.remove_items_without_objects(
         "datasets/bdd100k:-images-10k", inplace=True
     )
