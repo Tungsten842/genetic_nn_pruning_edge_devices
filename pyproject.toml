@@ -4,9 +4,10 @@ version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
   "dataset-tools>=0.2.6",
+  "optuna>=5.1.0",
+  "optuna-dashboard>=0.21.0",
   "pyyaml>=6.0.5",
   "supervisely>=6.74.69",
-  "ultralytics>=8.4.123",
 ]
 
 [build-system]
@@ -14,8 +15,9 @@ requires = ["uv_build>=0.13.9,<0.14"]
 build-backend = "uv_build"
 
 [project.optional-dependencies]
-cuda = ["torch", "torchvision", "torchcodec"]
+cuda = ["ultralytics>=8.4.123", "torch", "torchvision", "torchcodec"]
 rocm-gfx1032 = [
+  "ultralytics>=8.4.123",
   "torch[device-gfx1032]",
   "torchvision[device-gfx1032]",
   "torchcodec",

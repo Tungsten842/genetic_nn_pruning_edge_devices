@@ -1,3 +1,4 @@
+import copy
 import operator
 
 import torch
@@ -6,8 +7,6 @@ from torch.optim.swa_utils import update_bn
 from ultralytics import YOLO
 from ultralytics.models.yolo.segment import SegmentationTrainer
 from ultralytics.nn.modules.block import Attention, C2f
-
-from genetic_nn_pruning_edge_devices.model.evaluate import evaluate
 
 
 class Tracer(fx.Tracer):
@@ -78,21 +77,24 @@ def follow_channels(net):
 
 
 class Pruner:
-    def __init__(self, weights="models/model.pt", batches=50):
+    def __init__(self, weights="models/model.pt", batches=50, bn_batches=16):
         self.weights = weights
+        self.base_model = YOLO(weights).to("cuda")
+        self.base_model.ckpt = None
+        self.bn_batches = bn_batches
         self.images = []
 
         trainer = SegmentationTrainer(
-            overrides=dict(
-                model=weights,
-                data="datasets/bdd100k_yolo",
-                batch=8,
-                device="cuda",
-                workers=1,
-                plots=False,
-                name="taylor",
-                exist_ok=True,
-            )
+            overrides={
+                "model": weights,
+                "data": "datasets/bdd100k_yolo",
+                "batch": 8,
+                "device": "cuda",
+                "workers": 1,
+                "plots": False,
+                "name": "taylor",
+                "exist_ok": True,
+            }
         )
         trainer._setup_train()
         net = trainer.model.train()
@@ -135,7 +137,7 @@ class Pruner:
             keep[gene] = False
             keep[gene[self.scores[gene].topk(n).indices]] = True
 
-        model = YOLO(self.weights).to("cuda")
+        model = copy.deepcopy(self.base_model)
         for name, (x, y) in self.layers.items():
             m = model.model.get_submodule(name)
             x, y = keep[x], keep[y]
@@ -160,19 +162,5 @@ class Pruner:
                 m.c = m.cv1.conv.out_channels // 2  # used by the export
 
         # the old averages of the batchnorms belong to the full model
-        update_bn((x.cuda() / 255 for x in self.images), model.model)
+        update_bn((x.cuda() / 255 for x in self.images[: self.bn_batches]), model.model)
         return model
-
-
-def main():
-    pruner = Pruner()
-    # about 75% of the channels, in steps of 8
-    chromosome = [max(8, round(n * 0.75 / 8) * 8) for n in pruner.max_channels()]
-    pruned = pruner.prune(chromosome)
-
-    for model in (YOLO("models/model.pt"), pruned):
-        print("mask mAP50-95:", evaluate(model).seg.map)
-
-
-if __name__ == "__main__":
-    main()
