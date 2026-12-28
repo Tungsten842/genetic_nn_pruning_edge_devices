@@ -4,9 +4,13 @@ version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
   "dataset-tools>=0.2.6",
+  "lightgbm[scikit-learn]>=4.7.0",
+  "onnx>=1.21",
+  "onnxslim>=0.1.101",
   "optuna>=5.1.0",
   "optuna-dashboard>=0.21.0",
   "pyyaml>=6.0.5",
+  "scipy>=1.18.1",
   "supervisely>=6.74.69",
 ]
 
@@ -15,7 +19,14 @@ requires = ["uv_build>=0.13.9,<0.14"]
 build-backend = "uv_build"
 
 [project.optional-dependencies]
-cuda = ["ultralytics>=8.4.123", "torch", "torchvision", "torchcodec"]
+cuda = [
+  "ultralytics>=8.4.123",
+  "torch",
+  "torchvision",
+  "torchcodec",
+  "nvidia-modelopt[onnx]>=0.48",
+  "tensorrt>=11.5",
+]
 rocm-gfx1032 = [
   "ultralytics>=8.4.123",
   "torch[device-gfx1032]",
@@ -31,6 +42,8 @@ rocm-gfx1032 = [
 ]
 
 [tool.uv]
+# only the Windows version of modelopt asks for an old onnxruntime-gpu, without Python 3.14
+override-dependencies = ["onnxruntime-gpu>=1.30; platform_machine == 'x86_64'"]
 conflicts = [[{ extra = "cuda" }, { extra = "rocm-gfx1032" }]]
 
 [[tool.uv.index]]
