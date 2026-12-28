@@ -3,8 +3,8 @@ from functools import partial
 import numpy as np
 import optuna
 from optuna.samplers.nsgaii import UniformCrossover
-from ultralytics.utils.torch_utils import get_flops
 
+from genetic_nn_pruning_edge_devices.latency.tree import LatencyTree
 from genetic_nn_pruning_edge_devices.model.evaluate import Validator
 from genetic_nn_pruning_edge_devices.model.prune import Pruner
 
@@ -39,6 +39,7 @@ def enqueue_baseline(study, layer_choices, min_ratio=0.6, max_ratio=1.0):
 
 
 def main():
+    latency_tree = LatencyTree()
     pruner = Pruner()
     max_channels = pruner.max_channels()
     print(max_channels)
@@ -60,11 +61,11 @@ def main():
             chromosome.append(gene)
 
         pruned = pruner.prune(chromosome)
+        latency = latency_tree.predict(pruned, chromosome, max_channels)
         metrics = validator.evaluate(pruned)
         map = metrics.seg.map
-        gflops = get_flops(pruned.model)
 
-        return map, gflops
+        return map, latency
 
     crossover = UniformCrossover(0.1)
     sampler = optuna.samplers.NSGAIISampler(
@@ -79,7 +80,7 @@ def main():
         sampler=sampler,
         directions=["maximize", "minimize"],
     )
-    study.set_metric_names(["mAP50-95", "gflops"])
+    study.set_metric_names(["mAP50-95", "latency_ms"])
 
     validator = Validator()
     objective = partial(objective, validator)
