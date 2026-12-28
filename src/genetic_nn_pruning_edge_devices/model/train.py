@@ -8,7 +8,12 @@ def main():
     model = YOLO("models/yolo26n-seg.pt")
 
     model.train(
-        data="datasets/bdd100k_yolo", epochs=5, batch=8, device="cuda", workers=1
+        data="datasets/bdd100k_yolo",
+        epochs=6,
+        warmup_epochs=1,
+        batch=8,
+        device="cuda",
+        workers=1,
     )
 
     Path("models").mkdir(exist_ok=True)

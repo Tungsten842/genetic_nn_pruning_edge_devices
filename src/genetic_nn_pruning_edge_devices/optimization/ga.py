@@ -3,11 +3,12 @@ from functools import partial
 import numpy as np
 import optuna
 from optuna.samplers.nsgaii import UniformCrossover
+from ultralytics.utils.torch_utils import get_flops
 
 from genetic_nn_pruning_edge_devices.model.evaluate import Validator
 from genetic_nn_pruning_edge_devices.model.prune import Pruner
 
-N_ANCHORS = 5
+N_ANCHORS = 10
 
 
 def build_layer_choices(max_channels, minimum_size=32, step=32):
@@ -21,16 +22,18 @@ def build_layer_choices(max_channels, minimum_size=32, step=32):
     return all_choices
 
 
-def enqueue_baseline(
-    study, layer_choices, n_anchors=N_ANCHORS, min_ratio=0.6, max_ratio=1.0
-):
-    ratios = np.linspace(max_ratio, min_ratio, n_anchors)
+def enqueue_baseline(study, layer_choices, min_ratio=0.6, max_ratio=1.0):
+    # Add full model first
+    max_indices = [len(choices) - 1 for choices in layer_choices]
 
-    for r in ratios:
+    full_model_params = {str(i): max_idx for i, max_idx in enumerate(max_indices)}
+    study.enqueue_trial(full_model_params)
+
+    # Add pruned version with increasing mean pruning ratio
+    for r in np.linspace(max_ratio, min_ratio, N_ANCHORS)[1:]:
         trial_params = {}
-        for i, choices in enumerate(layer_choices):
-            idx = round(r * (len(choices) - 1))
-            trial_params[str(i)] = idx
+        for i, max_idx in enumerate(max_indices):
+            trial_params[str(i)] = int(np.random.binomial(max_idx, r))
 
         study.enqueue_trial(trial_params)
 
@@ -59,13 +62,16 @@ def main():
         pruned = pruner.prune(chromosome)
         metrics = validator.evaluate(pruned)
         map = metrics.seg.map
-        inference_time = metrics.speed["inference"]
+        gflops = get_flops(pruned.model)
 
-        return map, inference_time
+        return map, gflops
 
     crossover = UniformCrossover(0.1)
     sampler = optuna.samplers.NSGAIISampler(
-        population_size=5, mutation_prob=0.03, crossover_prob=0.2, crossover=crossover
+        population_size=N_ANCHORS,
+        mutation_prob=0.03,
+        crossover_prob=0.2,
+        crossover=crossover,
     )
 
     study = optuna.create_study(
@@ -73,7 +79,7 @@ def main():
         sampler=sampler,
         directions=["maximize", "minimize"],
     )
-    study.set_metric_names(["mAP50-95", "latency_ms"])
+    study.set_metric_names(["mAP50-95", "gflops"])
 
     validator = Validator()
     objective = partial(objective, validator)
