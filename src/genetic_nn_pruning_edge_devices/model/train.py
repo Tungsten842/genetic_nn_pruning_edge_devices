@@ -9,8 +9,8 @@ def main():
 
     model.train(
         data="datasets/bdd100k_yolo",
-        epochs=6,
-        warmup_epochs=1,
+        epochs=20,
+        warmup_epochs=2,
         batch=8,
         device="cuda",
         workers=1,

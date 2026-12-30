@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.14"
 resolution-markers = [
     "sys_platform == 'win32' and extra != 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'",
@@ -218,7 +218,7 @@ version = "4.16.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "idna" },
-    { name = "typing-extensions", marker = "python_full_version < '3.15'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.15' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz", hash = "sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb", size = 310971, upload-time = "2026-11-01T11:20:07.282Z" }
 wheels = [
@@ -307,7 +307,7 @@ name = "cffi"
 version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser" },
+    { name = "pycparser", marker = "implementation_name != 'PyPy' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz", hash = "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be", size = 530807, upload-time = "2026-08-03T21:21:18.939Z" }
 wheels = [
@@ -518,7 +518,7 @@ name = "colorlog"
 version = "6.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/8c/55/ba79756cb90c8d69d599d57785398ac87bba7b19c80e87f4e8a562197c93/colorlog-6.12.0.tar.gz", hash = "sha256:2a7924c1dadf18b22a0eb8b06d1c7b01d5341707ec1641eb6fcc4fde0c3e8e5f", size = 18151, upload-time = "2026-07-23T13:40:40.71Z" }
 wheels = [
@@ -651,7 +651,7 @@ resolution-markers = [
     "platform_machine == 's390x' and sys_platform != 'darwin' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "cuda-pathfinder", marker = "(platform_machine == 'ARM64' and sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "cuda-pathfinder", marker = "(platform_machine == 'ARM64' and sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/4b/74/e4b8a077144f3a21fd693f91db06de25c932bc96fcd9ef0818d1fbbd1a60/cuda_bindings-13.5.1-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:47eb037d2f4091a35722978a0787513702cdffdcecf8646f4829331fdae029fb", size = 7458239, upload-time = "2026-12-08T01:03:41.759Z" },
@@ -725,30 +725,30 @@ wheels = [
 
 [package.optional-dependencies]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "nvidia-cuda-runtime", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 cufft = [
-    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "nvidia-cufft", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 cufile = [
-    { name = "nvidia-cufile", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "nvidia-cufile", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 cupti = [
-    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "nvidia-cuda-cupti", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "nvidia-cusparse", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 nvjitlink = [
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 nvtx = [
-    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "nvidia-nvtx", marker = "(platform_machine != 'aarch64' and platform_machine != 'x86_64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 
 [[package]]
@@ -757,7 +757,7 @@ version = "14.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cuda-bindings", version = "12.9.11", source = { registry = "https://pypi.org/simple" }, marker = "platform_machine != 'ARM64' and platform_machine != 'aarch64' and sys_platform == 'win32'" },
-    { name = "cuda-core", extra = ["minimal-sysctk12"], marker = "(platform_machine != 'ARM64' and platform_machine != 'aarch64' and sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "cuda-core", extra = ["minimal-sysctk12"], marker = "(platform_machine != 'ARM64' and platform_machine != 'aarch64' and sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'ARM64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (platform_machine == 'aarch64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "cuda-pathfinder", marker = "platform_machine != 'ARM64' and platform_machine != 'aarch64' and sys_platform == 'win32'" },
     { name = "numpy", marker = "platform_machine != 'ARM64' and platform_machine != 'aarch64' and sys_platform == 'win32'" },
     { name = "nvmath-python", marker = "platform_machine != 'ARM64' and platform_machine != 'aarch64' and sys_platform == 'win32'" },
@@ -783,7 +783,7 @@ version = "14.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cuda-bindings", version = "13.5.1", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine == 'ARM64' and sys_platform == 'win32') or (platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32')" },
-    { name = "cuda-core", extra = ["minimal-sysctk13"], marker = "(platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'ARM64' and sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "cuda-core", extra = ["minimal-sysctk13"], marker = "(platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'ARM64' and sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 's390x' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "cuda-pathfinder", marker = "(platform_machine == 'ARM64' and sys_platform == 'win32') or (platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "numpy", marker = "(platform_machine == 'ARM64' and sys_platform == 'win32') or (platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "nvmath-python", marker = "(platform_machine == 'ARM64' and sys_platform == 'win32') or (platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32')" },
@@ -1111,10 +1111,11 @@ dependencies = [
     { name = "lightgbm", extra = ["scikit-learn"] },
     { name = "onnx", version = "1.21.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "onnx", version = "1.23.2", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "onnx", version = "1.24.0", source = { registry = "https://pypi.org/simple" }, marker = "extra != 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "onnx", version = "1.24.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032' or extra != 'extra-31-genetic-nn-pruning-edge-devices-cuda'" },
     { name = "onnxslim" },
     { name = "optuna" },
     { name = "optuna-dashboard" },
+    { name = "plotly" },
     { name = "pyyaml" },
     { name = "scipy" },
     { name = "supervisely" },
@@ -1138,12 +1139,12 @@ rocm-gfx1032 = [
     { name = "rocm-sdk-device-gfx1032" },
     { name = "rocm-sdk-libraries" },
     { name = "torch", version = "2.14.0+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, extra = ["device-gfx1032"], marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "torchcodec", version = "1.0.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "torchcodec", version = "1.0.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "torchcodec", version = "1.0.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "torchcodec", version = "1.0.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "torchvision", version = "0.29.2+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, extra = ["device-gfx1032"], marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
     { name = "triton", version = "3.8.0+git669b31ac.rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" } },
-    { name = "ultralytics", version = "8.4.123", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'darwin' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "ultralytics", version = "8.4.255", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'darwin' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "ultralytics", version = "8.4.123", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "ultralytics", version = "8.4.255", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 
 [package.metadata]
@@ -1157,6 +1158,7 @@ requires-dist = [
     { name = "onnxslim", specifier = ">=0.1.101" },
     { name = "optuna", specifier = ">=5.1.0" },
     { name = "optuna-dashboard", specifier = ">=0.21.0" },
+    { name = "plotly", specifier = ">=7.3.0" },
     { name = "pyyaml", specifier = ">=6.0.5" },
     { name = "rocm", marker = "extra == 'rocm-gfx1032'", index = "https://stable.repo.amd.com/rocm/whl-next/" },
     { name = "rocm-sdk-core", marker = "extra == 'rocm-gfx1032'", index = "https://stable.repo.amd.com/rocm/whl-next/" },
@@ -2234,7 +2236,7 @@ name = "nvidia-cublas"
 version = "13.4.3.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-nvrtc", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "nvidia-cuda-nvrtc", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/87/a1/539b16c54e3f0d15e4739ac4e2855fe022b370d963dd1e3264992353e5d9/nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:6dcd22a3f6e7feaef1a22bfa98faa101c85673b4986926064f1c220437ea038e", size = 513053856, upload-time = "2026-10-28T16:04:38.534Z" },
@@ -2287,7 +2289,7 @@ name = "nvidia-cudnn-cu13"
 version = "9.28.1.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "nvidia-cublas", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/08/b2/e50ec98e7d746d194aafab84dfb5a49b29ba1934441ddc613833ea0bdac7/nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:759b6a4919951ed8ec603dec97b96f6a6396c8269b95b3d345526e2471fb433d", size = 597008823, upload-time = "2026-11-06T21:49:26.555Z" },
@@ -2301,7 +2303,7 @@ name = "nvidia-cufft"
 version = "12.2.0.57"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "(platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 's390x' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/07/8d/f650e6d527f9d22b5ded906c000eaebb037721c06d4ecd906df62f300979/nvidia_cufft-12.2.0.57-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1ed438568ae1088ba2c25789d10205d4104b8b140b7bd942e39a787947a0fb74", size = 218244742, upload-time = "2026-07-16T09:47:08.76Z" },
@@ -2323,9 +2325,9 @@ name = "nvidia-cusolver"
 version = "12.2.0.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "nvidia-cusparse", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "nvidia-cublas", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "nvidia-cusparse", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/df/9e6b603f1d64040ce3e076e9bce1b78e2d588d0aabc9783f351cecd861ab/nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8be097fca28de6be0990ab216ee9b804dd51077e1d1d83acf6c9850650bdc64d", size = 250383075, upload-time = "2026-07-16T09:50:16.355Z" },
@@ -2338,7 +2340,7 @@ name = "nvidia-cusparse"
 version = "12.7.10.12"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "nvidia-nvjitlink", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/35/abbd278fb6d039fcfb5175efa10a21007a11878bec59920d84854b47d766/nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:597eff2cd83e3ab1d1e3a0dce9c9c879d77cf64ec2659bfdb5af6a5d02e7aaa9", size = 169043093, upload-time = "2026-07-16T09:51:37.058Z" },
@@ -2401,8 +2403,8 @@ onnx = [
     { name = "onnx", version = "1.23.2", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "onnx-graphsurgeon" },
     { name = "onnxconverter-common" },
-    { name = "onnxruntime", version = "1.24.4", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine == 'aarch64' or sys_platform == 'darwin') and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "onnxruntime", version = "1.26.0", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine == 'ARM64' and sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "onnxruntime", version = "1.24.4", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine == 'aarch64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine != 'aarch64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda')" },
+    { name = "onnxruntime", version = "1.26.0", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine == 'ARM64' and sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine != 'ARM64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "onnxruntime-ep-nv-tensorrt-rtx-cu13", marker = "platform_machine == 'ARM64' and sys_platform == 'win32'" },
     { name = "onnxruntime-gpu", marker = "platform_machine == 'x86_64'" },
     { name = "onnxscript" },
@@ -2435,7 +2437,7 @@ name = "nvidia-nvshmem-cu13"
 version = "3.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cuda-cccl", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "nvidia-cuda-cccl", marker = "(sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/49/a3/a17ee2e50d4cdf0a18716d8ded8be8248430f768c87f6807d431681645c2/nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:8120175024f52a64323cfc5d645e95ac7345f1ee243a998d140ce19163285294", size = 181881399, upload-time = "2026-09-22T19:28:14.298Z" },
@@ -2457,8 +2459,8 @@ name = "nvmath-python"
 version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cuda-bindings", version = "12.9.11", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine != 'ARM64' and platform_machine != 'aarch64' and sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "cuda-bindings", version = "13.5.1", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'ARM64' and sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "cuda-bindings", version = "12.9.11", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine != 'ARM64' and platform_machine != 'aarch64' and sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'ARM64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (platform_machine == 'aarch64' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "cuda-bindings", version = "13.5.1", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 'ARM64' and sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (platform_machine == 's390x' and sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "cuda-core", marker = "(platform_machine != 'aarch64' and sys_platform == 'win32') or (platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "cuda-pathfinder", marker = "(platform_machine != 'aarch64' and sys_platform == 'win32') or (platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32')" },
     { name = "numpy", marker = "(platform_machine != 'aarch64' and sys_platform == 'win32') or (platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32')" },
@@ -2566,9 +2568,9 @@ resolution-markers = [
     "sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "ml-dtypes", marker = "extra != 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "numpy", marker = "extra != 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
-    { name = "protobuf", marker = "extra != 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "ml-dtypes", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032' or extra != 'extra-31-genetic-nn-pruning-edge-devices-cuda'" },
+    { name = "numpy", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032' or extra != 'extra-31-genetic-nn-pruning-edge-devices-cuda'" },
+    { name = "protobuf", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032' or extra != 'extra-31-genetic-nn-pruning-edge-devices-cuda'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/64/e6/8851f9d5a8b74dc2e42f8a612bbc4df757df1aad993788b53324eaa0abd1/onnx-1.24.0.tar.gz", hash = "sha256:71c1e22aaca5228f64475bdc6b0ae95b71156967fcc0a0792df23ec186d46350", size = 1516659, upload-time = "2026-12-18T10:54:01.562Z" }
 wheels = [
@@ -2649,11 +2651,11 @@ resolution-markers = [
     "platform_machine == 's390x' and sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "flatbuffers", marker = "platform_machine == 'aarch64' or (platform_machine != 'aarch64' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32') or sys_platform == 'darwin'" },
-    { name = "numpy", marker = "platform_machine == 'aarch64' or (platform_machine != 'aarch64' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32') or sys_platform == 'darwin'" },
-    { name = "packaging", marker = "platform_machine == 'aarch64' or (platform_machine != 'aarch64' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32') or sys_platform == 'darwin'" },
-    { name = "protobuf", marker = "platform_machine == 'aarch64' or (platform_machine != 'aarch64' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32') or sys_platform == 'darwin'" },
-    { name = "sympy", marker = "platform_machine == 'aarch64' or (platform_machine != 'aarch64' and platform_machine != 's390x' and sys_platform != 'darwin' and sys_platform != 'win32') or sys_platform == 'darwin'" },
+    { name = "flatbuffers", marker = "(platform_machine != 's390x' and sys_platform != 'win32') or (platform_machine == 'aarch64' and sys_platform == 'win32') or sys_platform == 'darwin'" },
+    { name = "numpy", marker = "(platform_machine != 's390x' and sys_platform != 'win32') or (platform_machine == 'aarch64' and sys_platform == 'win32') or sys_platform == 'darwin'" },
+    { name = "packaging", marker = "(platform_machine != 's390x' and sys_platform != 'win32') or (platform_machine == 'aarch64' and sys_platform == 'win32') or sys_platform == 'darwin'" },
+    { name = "protobuf", marker = "(platform_machine != 's390x' and sys_platform != 'win32') or (platform_machine == 'aarch64' and sys_platform == 'win32') or sys_platform == 'darwin'" },
+    { name = "sympy", marker = "(platform_machine != 's390x' and sys_platform != 'win32') or (platform_machine == 'aarch64' and sys_platform == 'win32') or sys_platform == 'darwin'" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/89/db/b30dbbd6037847b205ab75d962bc349bf1e46d02a65b30d7047a6893ffd6/onnxruntime-1.24.4-cp314-cp314-macosx_14_0_arm64.whl", hash = "sha256:fbff2a248940e3398ae78374c5a839e49a2f39079b488bc64439fa0ec327a3e4", size = 17343300, upload-time = "2026-03-17T22:03:59.223Z" },
@@ -2704,10 +2706,10 @@ name = "onnxruntime-gpu"
 version = "1.32.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "flatbuffers", marker = "platform_machine != 'ARM64' and platform_machine != 'aarch64' and platform_machine != 's390x' or (platform_machine == 'ARM64' or platform_machine == 'aarch64') and sys_platform != 'win32' or platform_machine == 's390x' and sys_platform == 'win32'" },
-    { name = "numpy", marker = "platform_machine != 'ARM64' and platform_machine != 'aarch64' and platform_machine != 's390x' or (platform_machine == 'ARM64' or platform_machine == 'aarch64') and sys_platform != 'win32' or platform_machine == 's390x' and sys_platform == 'win32'" },
-    { name = "packaging", marker = "platform_machine != 'ARM64' and platform_machine != 'aarch64' and platform_machine != 's390x' or (platform_machine == 'ARM64' or platform_machine == 'aarch64') and sys_platform != 'win32' or platform_machine == 's390x' and sys_platform == 'win32'" },
-    { name = "protobuf", marker = "platform_machine != 'ARM64' and platform_machine != 'aarch64' and platform_machine != 's390x' or (platform_machine == 'ARM64' or platform_machine == 'aarch64') and sys_platform != 'win32' or platform_machine == 's390x' and sys_platform == 'win32'" },
+    { name = "flatbuffers", marker = "(platform_machine != 'ARM64' and platform_machine != 'aarch64' and sys_platform == 'win32') or (platform_machine != 's390x' and sys_platform != 'win32')" },
+    { name = "numpy", marker = "(platform_machine != 'ARM64' and platform_machine != 'aarch64' and sys_platform == 'win32') or (platform_machine != 's390x' and sys_platform != 'win32')" },
+    { name = "packaging", marker = "(platform_machine != 'ARM64' and platform_machine != 'aarch64' and sys_platform == 'win32') or (platform_machine != 's390x' and sys_platform != 'win32')" },
+    { name = "protobuf", marker = "(platform_machine != 'ARM64' and platform_machine != 'aarch64' and sys_platform == 'win32') or (platform_machine != 's390x' and sys_platform != 'win32')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/3f/dd/96aa2326c63667e65282733ce6fa1206389f9f62a62d19187ffb4523b311/onnxruntime_gpu-1.32.0-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:98a4ec16dd3c39cff09f1fcbc11fe7cd8074d9953ee6ca3827d5c2847c2a92db", size = 251385394, upload-time = "2026-11-13T10:44:55.825Z" },
@@ -2744,7 +2746,7 @@ dependencies = [
     { name = "ml-dtypes" },
     { name = "onnx", version = "1.21.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "onnx", version = "1.23.2", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "onnx", version = "1.24.0", source = { registry = "https://pypi.org/simple" }, marker = "extra != 'extra-31-genetic-nn-pruning-edge-devices-cuda' or extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "onnx", version = "1.24.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032' or extra != 'extra-31-genetic-nn-pruning-edge-devices-cuda'" },
     { name = "packaging" },
     { name = "sympy" },
 ]
@@ -2933,6 +2935,19 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/b6/72/cbe01c48985b1a22719509b02fbda244f20b0c58412f8b5b63a08caf9c0c/playwright-1.66.1-py3-none-win32.whl", hash = "sha256:19f094b84d1fd6f111e388112013211113a30033a77805d5041663f476f78785", size = 42943587, upload-time = "2026-12-18T15:23:12.303Z" },
     { url = "https://files.pythonhosted.org/packages/87/ce/8e0ad92509795caa7114e1111afeb4b50ed78d3fbf7481b83c38044663a3/playwright-1.66.1-py3-none-win_amd64.whl", hash = "sha256:da81808829484d9986f571d8cf85781d12e9d747e44a77c2bc2abd5ae13e31db", size = 42943590, upload-time = "2026-12-18T15:23:16.421Z" },
     { url = "https://files.pythonhosted.org/packages/3c/fb/2a3140b761b0705684b0d7132bd515acfd5ffc206ae0abc71a8ed34af6f3/playwright-1.66.1-py3-none-win_arm64.whl", hash = "sha256:5946c85d1bc1181fc87098c03314e75cb0db9039938f7b2bd10df3146f36ad8e", size = 38398343, upload-time = "2026-12-18T15:23:19.489Z" },
+]
+
+[[package]]
+name = "plotly"
+version = "7.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "narwhals" },
+    { name = "packaging" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/72/66/540ab3c6129c5a345a6259b31057488f215cecfccae35c4ce8f94c6436ba/plotly-7.3.0.tar.gz", hash = "sha256:5e7383be226e870a05d0fded519221073d4c28576fe798cf9b8dd209150924d6", size = 6660170, upload-time = "2026-12-23T20:30:41.767Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e1/b3/1bb7b65d04080486c19069a2011dbb0efac4e6e427bb3b8d3f26e2d36626/plotly-7.3.0-py3-none-any.whl", hash = "sha256:b8f1723ead232c788fd26f1d49d2635d99f0040fc3b4a2544c4d90c490af6e95", size = 9670549, upload-time = "2026-12-23T20:30:38.649Z" },
 ]
 
 [[package]]
@@ -3366,7 +3381,7 @@ name = "pyzmq"
 version = "27.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cffi", marker = "implementation_name == 'pypy'" },
+    { name = "cffi", marker = "implementation_name == 'pypy' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e2/e1/ea46ab0d707219c098065a37d2add5b53d3b124241aa19429bcd0863e5b4/pyzmq-27.3.0.tar.gz", hash = "sha256:bbedb3d1d99babc625f1dd9d7438acefd442b36b75073fd6bc1ef7c0a4b96d56", size = 293249, upload-time = "2026-11-04T00:31:33.068Z" }
 wheels = [
@@ -4131,7 +4146,7 @@ resolution-markers = [
     "platform_machine == 's390x' and sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "cuda-bindings", version = "13.5.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.15' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "cuda-bindings", version = "13.5.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.15' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (python_full_version >= '3.15' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "cuda-toolkit", extra = ["cudart", "cufft", "cufile", "cupti", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "filelock", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda'" },
     { name = "fsspec", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda'" },
@@ -4145,7 +4160,7 @@ dependencies = [
     { name = "nvidia-nvshmem-cu13", marker = "(sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "setuptools", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda'" },
     { name = "sympy", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda'" },
-    { name = "triton", version = "3.9.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.16' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
+    { name = "triton", version = "3.9.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.16' and sys_platform == 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (python_full_version >= '3.16' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform != 'linux' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "typing-extensions", marker = "extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda'" },
 ]
 wheels = [
@@ -4317,7 +4332,7 @@ name = "tqdm"
 version = "4.70.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/68/5d/76f17d96e65e5f163a14e16be5e52e6b86aab549c9fd36a016e731256081/tqdm-4.70.2.tar.gz", hash = "sha256:ade66c02b42aad5b97ae4ac56d6a3811e1bba404be081ae325e95d510f39079c", size = 167685, upload-time = "2026-12-15T20:49:40.688Z" }
 wheels = [
@@ -4478,10 +4493,10 @@ dependencies = [
     { name = "psutil", marker = "sys_platform == 'darwin'" },
     { name = "pyyaml", marker = "sys_platform == 'darwin'" },
     { name = "requests", marker = "sys_platform == 'darwin'" },
-    { name = "torch", version = "2.14.0+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform == 'darwin' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "torch", version = "2.14.0+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "torchvision", version = "0.29.2+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform == 'darwin' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "torchvision", version = "0.29.2+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform == 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "ultralytics-platform", marker = "sys_platform == 'darwin'" },
     { name = "ultralytics-thop", marker = "sys_platform == 'darwin'" },
 ]
@@ -4510,10 +4525,10 @@ dependencies = [
     { name = "pillow", marker = "sys_platform != 'darwin'" },
     { name = "psutil", marker = "sys_platform != 'darwin'" },
     { name = "requests", marker = "sys_platform != 'darwin'" },
-    { name = "torch", version = "2.14.0+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform != 'darwin' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "torch", version = "2.14.0+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
-    { name = "torchvision", version = "0.29.2+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform != 'darwin' or extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda') and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032'" },
+    { name = "torchvision", version = "0.29.2+rocm10.1.0", source = { registry = "https://stable.repo.amd.com/rocm/whl-next/" }, marker = "(sys_platform != 'darwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "ultralytics-platform", marker = "sys_platform != 'darwin'" },
     { name = "ultralytics-thop", marker = "sys_platform != 'darwin'" },
 ]
@@ -4575,7 +4590,7 @@ standard = [
     { name = "httptools" },
     { name = "python-dotenv" },
     { name = "pyyaml" },
-    { name = "uvloop", marker = "platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32'" },
+    { name = "uvloop", marker = "(platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32') or (platform_python_implementation == 'PyPy' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'cygwin' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032') or (sys_platform == 'win32' and extra == 'extra-31-genetic-nn-pruning-edge-devices-cuda' and extra == 'extra-31-genetic-nn-pruning-edge-devices-rocm-gfx1032')" },
     { name = "watchfiles" },
     { name = "websockets" },
 ]

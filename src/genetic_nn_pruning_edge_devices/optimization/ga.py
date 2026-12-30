@@ -3,6 +3,7 @@ from functools import partial
 import numpy as np
 import optuna
 from optuna.samplers.nsgaii import UniformCrossover
+from optuna_dashboard import save_plotly_graph_object
 
 from genetic_nn_pruning_edge_devices.latency.tree import LatencyTree
 from genetic_nn_pruning_edge_devices.model.evaluate import Validator
@@ -23,6 +24,8 @@ def build_layer_choices(max_channels, minimum_size=32, step=32):
 
 
 def enqueue_baseline(study, layer_choices, min_ratio=0.6, max_ratio=1.0):
+    rng = np.random.default_rng(42)
+
     # Add full model first
     max_indices = [len(choices) - 1 for choices in layer_choices]
 
@@ -33,7 +36,7 @@ def enqueue_baseline(study, layer_choices, min_ratio=0.6, max_ratio=1.0):
     for r in np.linspace(max_ratio, min_ratio, N_ANCHORS)[1:]:
         trial_params = {}
         for i, max_idx in enumerate(max_indices):
-            trial_params[str(i)] = int(np.random.binomial(max_idx, r))
+            trial_params[str(i)] = int(rng.binomial(max_idx, r))
 
         study.enqueue_trial(trial_params)
 
@@ -87,7 +90,13 @@ def main():
 
     enqueue_baseline(study, layer_choices)
 
-    study.optimize(objective, n_trials=100)
+    REFERENCE_POINT = [0.0, 5.0]
+
+    def hv_callback(study, trial):
+        fig = optuna.visualization.plot_hypervolume_history(study, REFERENCE_POINT)
+        save_plotly_graph_object(study, fig, graph_object_id="hv_history")
+
+    study.optimize(objective, n_trials=100, callbacks=[hv_callback])
 
 
 if __name__ == "__main__":
