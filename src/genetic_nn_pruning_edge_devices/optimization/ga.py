@@ -1,3 +1,8 @@
+import os
+
+os.environ["SYCL_CACHE_PERSISTENT"] = "1"
+os.environ["ONEDNN_PRIMITIVE_CACHE_CAPACITY"] = "65536"
+
 from functools import partial
 
 import numpy as np
