@@ -73,7 +73,7 @@ def main():
     crossover = UniformCrossover(0.1)
     sampler = optuna.samplers.NSGAIISampler(
         population_size=N_ANCHORS,
-        mutation_prob=0.03,
+        mutation_prob=0.06,
         crossover_prob=0.2,
         crossover=crossover,
     )
