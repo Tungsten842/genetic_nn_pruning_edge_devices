@@ -1,6 +1,7 @@
 import shutil
 from pathlib import Path
 
+from torch.accelerator import current_accelerator
 from ultralytics import YOLO
 
 
@@ -12,7 +13,7 @@ def main():
         epochs=20,
         warmup_epochs=2,
         batch=8,
-        device="cuda",
+        device=current_accelerator(),
         workers=1,
     )
 

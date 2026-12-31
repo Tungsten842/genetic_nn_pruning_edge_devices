@@ -3,6 +3,7 @@ from copy import deepcopy
 import numpy as np
 import torch
 from torch import nn
+from torch.accelerator import current_accelerator
 from ultralytics.utils.torch_utils import get_flops, get_num_params
 
 # height and width of the images in the Validator: with rect=True the 1280x720 photos
@@ -37,7 +38,7 @@ def layer_table(net):
         if isinstance(m, (nn.Conv2d, nn.ConvTranspose2d)):
             m.register_forward_hook(hook)
     with torch.no_grad():
-        net.eval()(torch.zeros(1, 3, *IMAGE_SIZE, device="cuda"))
+        net.eval()(torch.zeros(1, 3, *IMAGE_SIZE, device=current_accelerator()))
     return layers
 
 

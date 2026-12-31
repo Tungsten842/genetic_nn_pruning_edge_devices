@@ -3,6 +3,7 @@ import operator
 
 import torch
 from torch import fx, nn
+from torch.accelerator import current_accelerator
 from torch.optim.swa_utils import update_bn
 from ultralytics import YOLO
 from ultralytics.models.yolo.segment import SegmentationTrainer
@@ -63,14 +64,14 @@ def follow_channels(net):
             out[node] = out[node.args[0]]
 
     # tied channels become one group, with the number of the first one
-    group = torch.arange(total, device="cuda")
+    group = torch.arange(total, device=current_accelerator())
     for _ in tied:
         for a, b in tied:
             group[a] = group[b] = torch.minimum(group[a], group[b])
     layers = {name: (group[x], group[y]) for name, (x, y) in layers.items()}
 
     # the outputs of the model don't go into any convolution, so they stay whole
-    prunable = torch.zeros(total, dtype=torch.bool, device="cuda")
+    prunable = torch.zeros(total, dtype=torch.bool, device=current_accelerator())
     prunable[group[torch.cat(read)]] = True
     prunable[group[torch.cat(attention)]] = False
     return layers, prunable
@@ -79,7 +80,7 @@ def follow_channels(net):
 class Pruner:
     def __init__(self, weights="models/model.pt", batches=50, bn_batches=16):
         self.weights = weights
-        self.base_model = YOLO(weights).to("cuda")
+        self.base_model = YOLO(weights).to(current_accelerator())
         self.base_model.ckpt = None
         self.bn_batches = bn_batches
         self.images = []
@@ -89,7 +90,7 @@ class Pruner:
                 "model": weights,
                 "data": "datasets/bdd100k_yolo",
                 "batch": 8,
-                "device": "cuda",
+                "device": current_accelerator(),
                 "workers": 1,
                 "plots": False,
                 "name": "taylor",
@@ -99,7 +100,7 @@ class Pruner:
         trainer._setup_train()
         net = trainer.model.train()
         self.layers, prunable = follow_channels(net)
-        self.scores = torch.zeros(len(prunable), device="cuda")
+        self.scores = torch.zeros(len(prunable), device=current_accelerator())
 
         # one gene for each group of channels, without the layers used only in training
         used = dict(YOLO(weights).model.fuse(verbose=False).named_modules())
@@ -162,5 +163,5 @@ class Pruner:
                 m.c = m.cv1.conv.out_channels // 2  # used by the export
 
         # the old averages of the batchnorms belong to the full model
-        update_bn((x.cuda() / 255 for x in self.images[: self.bn_batches]), model.model)
+        update_bn((x.to(current_accelerator()) / 255 for x in self.images[: self.bn_batches]), model.model)
         return model

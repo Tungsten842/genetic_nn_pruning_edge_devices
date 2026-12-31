@@ -1,3 +1,4 @@
+from torch.accelerator import current_accelerator
 from ultralytics.data.utils import check_det_dataset
 from ultralytics.models.yolo.segment import SegmentationValidator
 from ultralytics.utils.torch_utils import select_device
@@ -12,7 +13,7 @@ class Validator:
                 "rect": True,
                 "data": "datasets/bdd100k_yolo",
                 "split": "val",
-                "device": "cuda",
+                "device": current_accelerator(),
                 "batch": 16,
                 "quantize": 16,
                 "workers": 2,

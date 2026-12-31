@@ -42,10 +42,18 @@ rocm-gfx1032 = [
   "rocm-sdk-core",
 ]
 
+xpu = [
+  "ultralytics>=8.4.123",
+  "torch",
+  "torchvision",
+  "torchcodec",
+  "triton-xpu",
+]
+
 [tool.uv]
 # only the Windows version of modelopt asks for an old onnxruntime-gpu, without Python 3.14
-override-dependencies = ["onnxruntime-gpu>=1.30; platform_machine == 'x86_64'"]
-conflicts = [[{ extra = "cuda" }, { extra = "rocm-gfx1032" }]]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+conflicts = [[{ extra = "cuda" }, { extra = "rocm-gfx1032" }, { extra = "xpu" }]]
 
 [[tool.uv.index]]
 name = "cpu"
@@ -57,11 +65,26 @@ name = "rocm"
 url = "https://stable.repo.amd.com/rocm/whl-next/"
 explicit = true
 
+[[tool.uv.index]]
+name = "xpu"
+url = "https://download.pytorch.org/whl/xpu"
+explicit = true
+
 [tool.uv.sources]
-torch = [{ index = "rocm", extra = "rocm-gfx1032" }]
-torchvision = [{ index = "rocm", extra = "rocm-gfx1032" }]
-torchcodec = [{ index = "cpu", extra = "rocm-gfx1032" }]
+torch = [
+  { index = "rocm", extra = "rocm-gfx1032" },
+  { index = "xpu", extra = "xpu" },
+]
+torchvision = [
+  { index = "rocm", extra = "rocm-gfx1032" },
+  { index = "xpu", extra = "xpu" },
+]
+torchcodec = [
+  { index = "cpu", extra = "rocm-gfx1032" },
+  { index = "cpu", extra = "xpu" },
+]
 triton = [{ index = "rocm", extra = "rocm-gfx1032" }]
+triton-xpu = [{ index = "xpu", extra = "xpu" }]
 amd-torch-device-gfx1032 = { index = "rocm" }
 amd-torchvision-device-gfx1032 = { index = "rocm" }
 rocm-sdk-device-gfx1032 = { index = "rocm" }
