@@ -9,11 +9,12 @@ from ultralytics.utils.torch_utils import get_flops, get_num_params
 # are not padded to a square
 IMAGE_SIZE = [384, 672]
 
-layout = {}  # filled by the first call of features()
+layouts = {}  # one for each choice of the attention blocks, filled by features()
 
 
-# what pruning doesn't change: which convolutions run, in which order and on which image
-# sizes. The model runs only here, on the CPU: a GPU can take seconds for each new shape
+# what pruning the channels doesn't change: which convolutions run, in which order and
+# on which image sizes. The model runs only here, on the CPU: a GPU can take seconds for
+# each new shape
 def find_layout(model):
     net = deepcopy(model.model).cpu().fuse(verbose=False)  # fuse changes the model
     flops, params = get_flops(net, IMAGE_SIZE) * 1e9, get_num_params(net)
@@ -39,17 +40,18 @@ def find_layout(model):
     with torch.no_grad():
         net.eval()(torch.zeros(1, 3, *IMAGE_SIZE))
 
-    layout.update(
+    layout = dict(
         layers=layers, backbone=len(net.yaml["backbone"]), head=len(net.model) - 1
     )
     # the products inside the attention are only in gflops: pruning doesn't change them
-    table = layer_table(model.model)
+    table = layer_table(model.model, layout)
     layout["other_flops"] = round(flops - sum(layer["flops"] for layer in table))
     layout["other_params"] = params - sum(layer["params"] for layer in table)
+    return layout
 
 
 # one dict for each convolution, from the channels that are left: the model doesn't run
-def layer_table(net):
+def layer_table(net, layout):
     table = []
     for layer in layout["layers"]:
         m = net.get_submodule(layer["name"])
@@ -72,9 +74,11 @@ def layer_table(net):
 
 
 def features(model, chromosome, full):
-    if not layout:
-        find_layout(model)
-    layers = layer_table(model.model)
+    blocks = tuple(c for c, n in zip(chromosome, full) if n == 1)
+    if blocks not in layouts:
+        layouts[blocks] = find_layout(model)
+    layout = layouts[blocks]
+    layers = layer_table(model.model, layout)
 
     def total(key, keep=lambda layer: True):
         return sum(layer[key] for layer in layers if keep(layer))
