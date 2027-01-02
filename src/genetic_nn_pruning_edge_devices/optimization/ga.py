@@ -20,6 +20,9 @@ N_ANCHORS = 10
 def build_layer_choices(max_channels, minimum_size=32, step=32):
     all_choices = []
     for n in max_channels:
+        if n == 1:  # an attention block: removed or kept
+            all_choices.append([0, 1])
+            continue
         min_ch = min(n, minimum_size)
         choices = list(range(min_ch, n, step))
         if not choices or choices[-1] != n:

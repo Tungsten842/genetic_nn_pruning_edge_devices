@@ -29,8 +29,13 @@ def sample_chromosomes(sizes, count, seed=0):
     # the first column is how much the whole model is cut: without it the 76 genes
     # average out and all the models get almost the same size
     shares = np.clip(points[:, :1] + (points[:, 1:] - 0.5) * 0.5, 0, 1)
+    # each attention block (size 1) is removed in half of the models, small or big
+    shares = np.where(np.array(sizes) == 1, points[:, 1:], shares)
     return [
-        [min(n, max(8, round(n * s / 8) * 8)) for n, s in zip(sizes, row)]
+        [
+            round(s) if n == 1 else min(n, max(8, round(n * s / 8) * 8))
+            for n, s in zip(sizes, row)
+        ]
         for row in shares.tolist()
     ]
 

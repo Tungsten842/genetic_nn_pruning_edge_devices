@@ -7,13 +7,13 @@ from torch.accelerator import current_accelerator
 from torch.optim.swa_utils import update_bn
 from ultralytics import YOLO
 from ultralytics.models.yolo.segment import SegmentationTrainer
-from ultralytics.nn.modules.block import Attention, C2f
+from ultralytics.nn.modules.block import Attention, C2f, PSABlock
 
 
 class Tracer(fx.Tracer):
     traced_func_name = "_predict_once"
 
-    # the attention is not pruned, so torch.fx doesn't look inside it
+    # the channels of the attention are not pruned, so torch.fx doesn't look inside it
     def is_leaf_module(self, m, name):
         return isinstance(m, Attention) or super().is_leaf_module(m, name)
 
@@ -109,6 +109,9 @@ class Pruner:
             if name in used and prunable[y].all():
                 genes[int(y.min())] = y.unique()
         self.genes = list(genes.values())
+        # an attention block adds its output to its input: without it the other layers
+        # don't change, so it can be removed whole
+        self.blocks = [n for n, m in net.named_modules() if isinstance(m, PSABlock)]
 
         for _, batch in zip(range(batches), trainer.train_loader):
             self.images.append(batch["img"])
@@ -128,13 +131,16 @@ class Pruner:
                     change.index_add_(0, y, c.detach())
             self.scores += change**2
 
-    # the chromosome of the original model: all the channels of each group
+    # the chromosome of the original model: all the channels of each group, then 1 for
+    # each attention block (0 removes it)
     def max_channels(self):
-        return [len(gene) for gene in self.genes]
+        return [len(gene) for gene in self.genes] + [1] * len(self.blocks)
 
     def prune(self, chromosome):
         keep = torch.ones_like(self.scores, dtype=torch.bool)
-        for gene, n in zip(self.genes, chromosome, strict=True):
+        channels = chromosome[: len(self.genes)]
+        blocks = chromosome[len(self.genes) :]
+        for gene, n in zip(self.genes, channels, strict=True):
             keep[gene] = False
             keep[gene[self.scores[gene].topk(n).indices]] = True
 
@@ -157,6 +163,10 @@ class Pruner:
                 m.in_channels, m.out_channels = int(x.sum()), int(y.sum())
             if m.bias is not None:
                 m.bias = nn.Parameter(m.bias[y])
+
+        for name, kept in zip(self.blocks, blocks, strict=True):
+            if not kept:
+                model.model.set_submodule(name, nn.Identity())
 
         for m in model.model.modules():
             if isinstance(m, C2f):
